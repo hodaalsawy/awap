@@ -32,11 +32,14 @@ button,input,select,textarea{font:inherit}
 .bell{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:.2s}
 .bell:hover{background:var(--accbg);color:var(--acc)}
 .bell b{position:absolute;top:-5px;left:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--acc);color:#fff;font-size:.72rem;display:grid;place-items:center}
-.annb{background:var(--dark);color:#f6f0e6;text-align:center;padding:9px 14px;font-weight:600;font-size:.95rem}
+.annb{position:relative;overflow:hidden;background:linear-gradient(90deg,#0d3130,#12403f,#1d6a64,#12403f,#0d3130);background-size:200% 100%;animation:annbg 8s linear infinite;color:#ffe9b8;padding:9px 0;font-weight:700;font-size:1rem;text-shadow:0 0 10px rgba(255,176,59,.9),0 0 22px rgba(255,176,59,.5);border-bottom:2px solid var(--gold)}
+.annb::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+.mq{direction:ltr;white-space:nowrap}
+.mq span{display:inline-block;direction:rtl;unicode-bidi:isolate;padding-left:100%;animation:mq 18s linear infinite}
 .netb{position:sticky;top:0;z-index:60;background:var(--bad);color:#fff;text-align:center;padding:8px;font-weight:600}
 /* الهيرو */
 .hero{padding:34px 0 6px;position:relative;overflow:hidden}
-.bism{font-family:Amiri,serif;color:var(--gold);font-size:1.35rem;line-height:1.2;margin-bottom:6px}
+.bism{font-family:Amiri,serif;color:var(--gold);font-size:1.35rem;line-height:1.2;margin-bottom:6px;animation:glowt 3.5s ease-in-out infinite alternate}
 .chip{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:20px;padding:1px 14px;font-size:.85rem;font-weight:600}
 .hero h1{font-size:clamp(2rem,7.5vw,3.5rem);line-height:1.25;margin:12px 0 6px;letter-spacing:-.5px}
 .hero h1 span{display:block;color:var(--muted)}
@@ -89,9 +92,7 @@ th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line)}
 th{background:var(--mint);color:var(--muted);font-weight:600}
 td:first-child{font-size:1.2rem;font-weight:700;width:56px}
 td:last-child{font-weight:700}
-tbody tr:nth-child(1) td{background:#fff3d6}
-tbody tr:nth-child(2) td{background:#f1f1f1}
-tbody tr:nth-child(3) td{background:#f8e6d6}
+tr.r1 td{background:#fff3d6}tr.r2 td{background:#f1f1f1}tr.r3 td{background:#f8e6d6}
 .seg{display:flex;gap:6px;background:var(--mint);padding:5px;border-radius:30px;overflow-x:auto;margin-bottom:12px}
 .seg button{flex:1 0 auto;white-space:nowrap;border:0;border-radius:24px;padding:8px 16px;background:transparent;cursor:pointer;font-weight:500;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -135,6 +136,16 @@ tbody tr:nth-child(3) td{background:#f8e6d6}
 .nb-f{padding:10px 14px;border-top:1px solid var(--line);text-align:center}
 .fl{height:40px;display:block;margin:0 auto 8px;opacity:.92}
 @media (max-width:520px){.brand img{height:34px}.hang.l{width:34px;left:2%}.hang.r{display:none}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes shine{0%{left:-40%}60%,100%{left:130%}}
+@keyframes annbg{to{background-position:-200% 0}}
+@keyframes glowt{from{text-shadow:0 0 0 rgba(255,176,59,0)}to{text-shadow:0 0 14px rgba(255,176,59,.85)}}
+@keyframes glow{from{filter:drop-shadow(0 0 4px rgba(255,176,59,.35)) brightness(.95)}to{filter:drop-shadow(0 0 14px rgba(255,176,59,.85)) brightness(1.08)}}
+.lant{animation:sway 5s ease-in-out infinite,glow 3s ease-in-out infinite alternate}
+.mono{font-family:ui-monospace,Consolas,monospace;letter-spacing:1.5px;direction:ltr;display:inline-block;background:#fff;padding:2px 12px;border-radius:10px;font-size:1.15rem}
+a{color:var(--acc)}
+@media (max-width:520px){.lant:not(.m){display:none}}
+@media (prefers-reduced-motion:reduce){.mq span{padding:0;display:block;text-align:center}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media (max-width:520px){.row2{grid-template-columns:1fr}.brand b{font-size:1.05rem}.pill{display:none}.panel{padding:18px 14px;border-radius:20px}}
@@ -146,28 +157,31 @@ tbody tr:nth-child(3) td{background:#f8e6d6}
 <header class="top"><div class="wrap hbar"><div class="brand"><img id="logo" src="logo.png" alt="شعار أواب"><div><b>نفحات ربانية</b></div><span class="pill">أواب</span></div><div class="bar-end"><button class="bell" id="bell" aria-label="الإشعارات" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><b id="bc" hidden></b></button><div id="who"></div></div></div></header>
 <div class="nbox" id="nbox" hidden role="dialog" aria-label="الإشعارات"></div>
 <div id="ann"></div>
-<section class="hero"><svg class="hang l" viewBox="0 0 44 78" aria-hidden="true"><path d="M30 0v40" stroke="#c8a25a" stroke-width="1.5"/><g transform="translate(0,34)"><path d="M30 5a15 15 0 1 0 0 30 12 12 0 1 1 0-30z" fill="#ffb03b"/><path d="M33 12l1.6 3.4 3.4 1.6-3.4 1.6L33 22l-1.6-3.4L28 17l3.4-1.6z" fill="#ffb03b"/></g></svg><svg class="hang r" viewBox="0 0 40 92" aria-hidden="true"><path d="M20 0v13" stroke="#c8a25a" stroke-width="2"/><path d="M11 16h18l-3-6H14z" fill="#c8a25a"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#ffb03b" stroke="#c8a25a" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#7a5a12" stroke-width="1.2" fill="none" opacity=".5"/><path d="M14 72h12l-2 6h-8z" fill="#c8a25a"/><path d="M20 78v9" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#c8a25a"/></svg><div class="wrap"><div class="bism">بسم الله الرحمن الرحيم</div><span class="chip">مسابقة رمضان</span><h1>نفحات ربانية.<span>سؤال كل مغرب.</span></h1><p>جاوب بسرعة وبالصح، وأول المجيبين صح كل يوم بياخدوا نقاط. وفي آخر الشهر صاحب أعلى نقاط هو الفايز.</p></div></section>
+<section class="hero"><svg class="hang l" viewBox="0 0 44 78" aria-hidden="true"><path d="M30 0v40" stroke="#c8a25a" stroke-width="1.5"/><g transform="translate(0,34)"><path d="M30 5a15 15 0 1 0 0 30 12 12 0 1 1 0-30z" fill="#ffb03b"/><path d="M33 12l1.6 3.4 3.4 1.6-3.4 1.6L33 22l-1.6-3.4L28 17l3.4-1.6z" fill="#ffb03b"/></g></svg><svg class="hang lant m" style="left:12%;width:38px;animation-delay:-1s" viewBox="0 0 40 100" aria-hidden="true"><path d="M20 0v21" stroke="#c8a25a" stroke-width="2"/><g transform="translate(0,8)"><path d="M11 16h18l-3-6H14z" fill="#c8a25a"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#ffb03b" stroke="#c8a25a" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 72h12l-2 6h-8z" fill="#c8a25a"/><path d="M20 78v9" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#c8a25a"/></g></svg><svg class="hang lant m" style="left:20%;width:32px;animation-delay:-2.6s" viewBox="0 0 40 138" aria-hidden="true"><path d="M20 0v59" stroke="#a8442a" stroke-width="2"/><g transform="translate(0,46)"><path d="M11 16h18l-3-6H14z" fill="#a8442a"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#e0734a" stroke="#a8442a" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 72h12l-2 6h-8z" fill="#a8442a"/><path d="M20 78v9" stroke="#a8442a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#a8442a"/></g></svg><svg class="hang lant " style="left:28%;width:42px;animation-delay:-0.6s" viewBox="0 0 40 92" aria-hidden="true"><path d="M20 0v13" stroke="#17706b" stroke-width="2"/><g transform="translate(0,0)"><path d="M11 16h18l-3-6H14z" fill="#17706b"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#2fa39d" stroke="#17706b" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 72h12l-2 6h-8z" fill="#17706b"/><path d="M20 78v9" stroke="#17706b" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#17706b"/></g></svg><svg class="hang lant " style="left:36%;width:28px;animation-delay:-3.4s" viewBox="0 0 40 120" aria-hidden="true"><path d="M20 0v41" stroke="#c8a25a" stroke-width="2"/><g transform="translate(0,28)"><path d="M11 16h18l-3-6H14z" fill="#c8a25a"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#ffb03b" stroke="#c8a25a" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 72h12l-2 6h-8z" fill="#c8a25a"/><path d="M20 78v9" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#c8a25a"/></g></svg><div class="wrap"><div class="bism">بسم الله الرحمن الرحيم</div><span class="chip">مسابقة رمضان</span><h1>نفحات ربانية.<span>سؤال كل مغرب.</span></h1><p>جاوب بسرعة وبالصح، وأول المجيبين صح كل يوم بياخدوا نقاط. وفي آخر الشهر صاحب أعلى نقاط هو الفايز.</p></div></section>
 <main class="wrap"><nav id="nav" role="tablist"></nav><div id="view"></div></main>
-<footer class="ft"><img class="fl" src="logo.png" alt="" aria-hidden="true">تقبّل الله منا ومنكم صالح الأعمال<div style="opacity:.6;margin-top:4px;font-size:.8rem">نسخة 8</div></footer>
+<footer class="ft"><img class="fl" src="logo.png" alt="" aria-hidden="true">تقبّل الله منا ومنكم صالح الأعمال<div style="opacity:.6;margin-top:4px;font-size:.8rem">نسخة 9</div></footer>
 <script>
 const sb=supabase.createClient('https://grqbybwrhxiipffmrpwn.supabase.co','sb_publishable_jSPNkpMdoBRbDUmmylCfRw_3pKtwotM');
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
+const fmt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'medium'});
+const fmtP=iso=>{const d=new Date(iso),m=/\.(\d+)/.exec(String(iso)),f=((m?m[1]:'')+'000000').slice(0,6);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour12:false})+'.'+f};
 const ERR={closed:'الوقت انتهى.',not_open:'السؤال لسه ماتفتحش.',already_answered:'أنت جاوبت السؤال ده قبل كده.',login_required:'سجّل دخولك الأول.',bad_choice:'اختيار غير صحيح.',paused:'المسابقة متوقفة مؤقتًا.',banned:'حسابك موقوف عن المشاركة.',not_found:'مفيش حساب بالإيميل ده، لازم يسجّل في الموقع الأول.',last_admin:'مينفعش تشيل آخر مشرف.',owner_only:'الإجراء ده للمالك بس.',owner_protected:'مينفعش تشيل أو توقف المالك.'};
 const errMsg=e=>{const m=(e&&e.message)||'';for(const k in ERR)if(m.includes(k))return ERR[k];return 'حصل خطأ، جرّب تاني.'};
-let S={announcement:{on:false,text:''},contest_open:true,registration_open:true,leaderboard_public:true,leaderboard_limit:50,default_points:1,default_winners:3,auto_push:true,auto_push_title:'سؤال اليوم نزل 🌙',auto_push_body:'ادخل جاوب دلوقتي وخد النقاط.'};
-let lastRes=null,subSaved=false;
+let S={announcement:{on:false,text:''},contest_open:true,registration_open:true,leaderboard_public:true,leaderboard_limit:50,default_points:1,default_winners:3,support_whatsapp:'',auto_push:true,auto_push_title:'سؤال اليوم نزل 🌙',auto_push_body:'ادخل جاوب دلوقتي وخد النقاط.'};
+let lastRes=null,subSaved=false,clockOff=0;
+const nowS=()=>Date.now()+clockOff;
+async function syncClock(){try{const t0=Date.now();const {data}=await sb.rpc('server_time');const t1=Date.now();if(data)clockOff=new Date(data).getTime()+(t1-t0)/2-t1}catch(e){}}
 let me=null,admin=false,view='q',mode='in',tm=null,rid=0;
 const clear=()=>{clearInterval(tm);clearTimeout(tm)};
 
 async function loadSettings(){
  try{const {data}=await sb.from('settings').select('key,value');(data||[]).forEach(r=>S[r.key]=r.value)}catch(e){}
  const a=S.announcement||{};
- $('#ann').innerHTML=a.on&&a.text?`<div class="annb">${esc(a.text)}</div>`:'';
+ $('#ann').innerHTML=a.on&&a.text?`<div class="annb"><div class="mq"><span style="animation-duration:${Math.max(14,8+a.text.length*.25)}s">✦ ${esc(a.text)} ✦</span></div></div>`:'';
 }
 async function init(){
- await loadSettings();
+ await Promise.all([loadSettings(),syncClock()]);setInterval(syncClock,600000);
  const {data}=await sb.auth.getSession();
  await setUser(data.session&&data.session.user);render();
 }
@@ -204,8 +218,11 @@ function authView(){
  <form id="af">${up?'<label for="nm">الاسم (هيظهر في لوحة المتصدرين)</label><input id="nm" required maxlength="40">':''}
  <label for="em">الإيميل</label><input id="em" type="email" required autocomplete="username">
  <label for="pw">كلمة السر</label><input id="pw" type="password" required minlength="6" autocomplete="${up?'new-password':'current-password'}">
- <div class="err" id="err" role="alert"></div><button class="btn" style="width:100%">${up?'إنشاء الحساب':'دخول'}</button></form></div>`;
+ <div class="err" id="err" role="alert"></div><button class="btn" style="width:100%">${up?'إنشاء الحساب':'دخول'}</button></form>${up?'':'<p style="margin:14px 0 0;text-align:center"><a href="#" id="fp">نسيت كلمة السر؟</a></p>'}</div>`;
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
+ if($('#fp'))$('#fp').onclick=e=>{e.preventDefault();const em=($('#em').value||'').trim(),num=String(S.support_whatsapp||'').replace(/\D/g,''),msg='نسيت كلمة السر في مسابقة نفحات ربانية أواب.'+(em?' إيميلي: '+em:'');
+  if(num)window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+  else $('#err').textContent='كلّم إدارة المسابقة وقولهم إيميلك عشان يرجّعوا لك الحساب.'};
  $('#af').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('.btn');btn.disabled=true;$('#err').textContent='';
   const email=$('#em').value.trim(),password=$('#pw').value;
   const r=up?await sb.auth.signUp({email,password,options:{data:{name:$('#nm').value.trim()}}}):await sb.auth.signInWithPassword({email,password});
@@ -221,12 +238,20 @@ async function qView(){
  const {data:qs,error}=await sb.from('questions').select('*').lte('opens_at',now.toISOString()).order('opens_at',{ascending:false}).limit(5);
  if(error)throw error;
  if(my!==rid)return;
- const q=(qs||[]).find(x=>new Date(x.closes_at)>new Date());
+ const q=(qs||[]).find(x=>new Date(x.closes_at)>nowS());
  const v=$('#view');
  if(!q){
   if(me&&(!lastRes||Date.now()-lastRes.t>300000)){let h2='';try{const {data:h}=await sb.rpc('my_history');if(h&&h[0])h2='<h3 style="margin:16px 0 4px">آخر سؤال انتهى</h3>'+resHtml(h[0])}catch(e){}lastRes={t:Date.now(),html:h2};if(my!==rid)return}
-  v.innerHTML=`<div class="panel"><h2>سؤال اليوم</h2><div class="empty">مفيش سؤال مفتوح دلوقتي. السؤال الجاي بيظهر هنا وقت المغرب بإذن الله، والصفحة بتتحدّث لوحدها.</div>${me&&lastRes?lastRes.html:''}</div>`;
-  tm=setTimeout(()=>{if(view=='q')render()},20000+Math.random()*10000);return;
+  let no=null;
+  if(me){try{const {data:nx}=await sb.rpc('next_open');if(nx)no=new Date(nx)}catch(e){}if(my!==rid)return}
+  v.innerHTML=`<div class="panel"><h2>سؤال اليوم</h2>${no?'<div class="empty">السؤال الجاي بعد<br><span class="cd" id="nx"></span></div>':'<div class="empty">مفيش سؤال مفتوح دلوقتي. السؤال الجاي بيظهر هنا وقت المغرب بإذن الله، والصفحة بتتحدّث لوحدها.</div>'}${me&&lastRes?lastRes.html:''}</div>`;
+  if(no){let n=0;const tk=()=>{const ms=no-nowS(),s=Math.max(0,Math.ceil(ms/1000)),el=$('#nx');
+    if(el){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);el.textContent=[h,m,s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+    if(ms<=0){clear();setTimeout(()=>{if(view=='q')render()},150+Math.random()*600)}
+    else if(++n%120==0){clear();render()}};
+   clear();tm=setInterval(tk,1000);tk()}
+  else tm=setTimeout(()=>{if(view=='q')render()},30000+Math.random()*15000);
+  return;
  }
  let mine=null;
  if(me){const {data}=await sb.from('answers').select('choice').eq('question_id',q.id).maybeSingle();mine=data}
@@ -241,9 +266,9 @@ async function qView(){
   :me?(S.contest_open===false?'<div class="err">المسابقة متوقفة مؤقتًا، تابعنا عشان نعلن الاستئناف.</div>':'<button class="btn" style="width:100%">أرسل الإجابة</button>')
   :'<div class="err">سجّل دخولك عشان تجاوب.</div><button type="button" class="btn" id="gl">دخول / حساب جديد</button>'}</form></div>`;
  const end=new Date(q.closes_at);
- const tick=()=>{const ms=end-new Date(),s=Math.max(0,Math.ceil(ms/1000)),cd=$('#cd');
+ const tick=()=>{const ms=end-nowS(),s=Math.max(0,Math.ceil(ms/1000)),cd=$('#cd');
   if(cd){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);cd.textContent=[h,m,s%60].map(n=>String(n).padStart(2,'0')).join(':');cd.classList.toggle('hot',s>0&&s<60)}
-  if(ms<=0){clear();lastRes=null;setTimeout(render,500)}};
+  if(ms<=0){clear();lastRes=null;setTimeout(render,150+Math.random()*600)}};
  clear();tm=setInterval(tick,1000);tick();
  document.querySelectorAll('.opt input').forEach(i=>i.onchange=()=>document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.querySelector('input').checked)));
  if($('#gl'))$('#gl').onclick=()=>{view='login';render()};
@@ -266,13 +291,18 @@ async function lbView(){
  if(!me&&S.leaderboard_public===false){$('#view').innerHTML='<div class="panel"><h2>المتصدرين</h2><div class="empty">سجّل دخولك عشان تشوف لوحة المتصدرين.</div></div>';return}
  const {data,error}=await sb.rpc('leaderboard');if(error)throw error;
  const medal=['🥇','🥈','🥉'];
- $('#view').innerHTML=`<div class="panel"><h2>المتصدرين</h2>${data&&data.length?`<div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th></tr></thead><tbody>${data.map((r,i)=>`<tr><td>${medal[i]||i+1}</td><td>${esc(r.name)}</td><td>${r.points}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لسه مفيش نقاط. هتظهر بعد انتهاء أول سؤال.</div>'}</div>`;
+ $('#view').innerHTML=`<div class="panel"><h2>المتصدرين</h2>${data&&data.length?`<div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th></tr></thead><tbody>${data.map(r=>`<tr class="r${r.rnk<=3?r.rnk:''}"><td>${medal[r.rnk-1]||r.rnk}</td><td>${esc(r.name)}</td><td>${r.points}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لسه مفيش نقاط. هتظهر بعد انتهاء أول سؤال.</div>'}</div>`;
 }
 
 async function hView(){
  const {data,error}=await sb.rpc('my_history');if(error)throw error;
  const tot=(data||[]).reduce((s,r)=>s+(r.earned||0),0);
- $('#view').innerHTML=`<div class="panel"><h2>سجلّي</h2><p>مجموع نقاطك: <b class="cd">${tot}</b></p>${(data&&data.length)?data.map(resHtml).join(''):'<div class="empty">لسه مفيش أسئلة انتهت.</div>'}</div>`;
+ $('#view').innerHTML=`<div class="panel"><h2>سجلّي</h2><p>مجموع نقاطك: <b class="cd">${tot}</b></p>${(data&&data.length)?data.map(resHtml).join(''):'<div class="empty">لسه مفيش أسئلة انتهت.</div>'}</div>
+ <div class="panel"><h2>تغيير كلمة المرور</h2><form id="pf"><label for="np">كلمة السر الجديدة (6 حروف على الأقل)</label><input id="np" type="password" minlength="6" required autocomplete="new-password"><div class="err" id="perr" role="alert"></div><button class="btn">حفظ</button></form></div>`;
+ $('#pf').onsubmit=async e=>{e.preventDefault();$('#perr').textContent='';
+  const {error}=await sb.auth.updateUser({password:$('#np').value});
+  if(error){$('#perr').textContent=/same|different/i.test(error.message)?'اكتب كلمة سر مختلفة عن الحالية.':'تعذّر التغيير، جرّب تاني.';return}
+  $('#np').value='';toast('اتغيّرت كلمة السر')};
 }
 async function aQ(){
  const [{data:qs},{data:sec}]=await Promise.all([sb.from('questions').select('*').order('opens_at',{ascending:false}).limit(60),sb.from('question_secrets').select('*')]);
@@ -287,7 +317,7 @@ async function aQ(){
  <div><label for="cl">يقفل</label><input id="cl" type="datetime-local" required></div></div>
  <label for="p">النقاط لكل فايز</label><input id="p" type="number" min="1" value="${S.default_points??1}" required>
  <div class="err" id="err" role="alert"></div><button class="btn">حفظ السؤال</button></form></div>
- <div class="panel"><h2>الأسئلة</h2>${(qs&&qs.length)?qs.map(q=>`<div class="hist"><b>${esc(q.title)}</b><br><small>${fmt(q.opens_at)} ← ${fmt(q.closes_at)} — فايزين: ${q.winners_count??'الكل'} — نقاط: ${q.points}</small><br>الصح: ${esc(q.options[cm[q.id]])} <button class="btn del" data-d="${q.id}">حذف</button></div>`).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'}</div>`;
+ <div class="panel"><h2>الأسئلة</h2>${(qs&&qs.length)?qs.map(q=>`<div class="hist"><b>${esc(q.title)}</b><br><small>${fmt(q.opens_at)} ← ${fmt(q.closes_at)} — فايزين: ${q.winners_count??'الكل'} — نقاط: ${q.points}</small><br>الصح: ${esc(q.options[cm[q.id]])} <button class="btn ghost" data-an="${q.id}" style="color:var(--g)">المجاوبين</button> <button class="btn del" data-d="${q.id}">حذف</button><div id="an_${q.id}"></div></div>`).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'}</div>`;
  $('#nf').onsubmit=async e=>{e.preventDefault();const er=$('#err');er.textContent='';
   const opts=$('#o').value.split('\n').map(s=>s.trim()).filter(Boolean),ci=+$('#c').value-1;
   const o=new Date($('#op').value),c=new Date($('#cl').value);
@@ -303,6 +333,13 @@ async function aQ(){
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{
   if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد الحذف';return}
   await sb.from('questions').delete().eq('id',b.dataset.d);render()});
+ document.querySelectorAll('[data-an]').forEach(b=>b.onclick=async()=>{
+  const box=$('#an_'+b.dataset.an);
+  if(box.innerHTML){box.innerHTML='';return}
+  box.innerHTML='<div class="empty">جاري التحميل…</div>';
+  const {data,error}=await sb.rpc('question_answers',{p_qid:+b.dataset.an});
+  if(error){box.innerHTML='<div class="err">تعذّر التحميل: '+esc(error.message)+'</div>';return}
+  box.innerHTML=data.length?`<div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>الإجابة</th><th>الوقت بالضبط</th><th>ترتيب الصح</th><th>نقاط</th></tr></thead><tbody>${data.map(r=>`<tr><td>${r.pos}</td><td>${esc(r.name)}<small dir="ltr" style="display:block">${esc(r.email)}</small></td><td><span class="${r.is_correct?'ok':'no'}">${r.is_correct?'صح':'غلط'}</span></td><td dir="ltr" style="font-variant-numeric:tabular-nums;white-space:nowrap">${fmtP(r.answered_at)}</td><td>${r.win_rank??'—'}</td><td>${r.earned}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">محدش جاوب لسه.</div>'});
 }
 let asub='q';
 async function aView(){
@@ -328,11 +365,11 @@ async function aS(){
 }
 const tg=(id,l,d,on)=>`<label class="sw-row" for="${id}"><span><b>${l}</b><small>${d}</small></span><span class="sw"><input type="checkbox" id="${id}" ${on?'checked':''}><i></i></span></label>`;
 async function aU(){
- $('#view').innerHTML=`<div class="panel"><h2>المشتركين</h2><form id="uf"><label for="us">بحث بالاسم أو الإيميل</label><div style="display:flex;gap:8px"><input id="us"><button class="btn">بحث</button></div></form><div class="err" id="err" role="alert"></div><div id="ul"><div class="empty">جاري التحميل…</div></div></div>`;
+ $('#view').innerHTML=`<div class="panel"><h2>المشتركين</h2><form id="uf"><label for="us">بحث بالاسم أو الإيميل</label><div style="display:flex;gap:8px"><input id="us"><button class="btn">بحث</button></div></form><div class="err" id="err" role="alert"></div><div id="pwbox"></div><div id="ul"><div class="empty">جاري التحميل…</div></div></div>`;
  const load=async()=>{
   const {data,error}=await sb.rpc('list_users',{p_search:$('#us').value});
   if(error){$('#ul').innerHTML='<div class="err">تعذّر التحميل: '+esc(error.message)+'</div>';return}
-  $('#ul').innerHTML=data.length?data.map(u=>`<div class="urow"><span><b>${esc(u.name)}</b>${u.banned?'<span class="tag">موقوف</span>':''}<small dir="ltr">${esc(u.email)}</small></span><span><button class="btn ghost" data-rn="${u.id}" data-n="${esc(u.name)}" style="color:var(--g)">تعديل الاسم</button> <button class="btn del" data-bn="${u.id}" data-b="${u.banned}">${u.banned?'إلغاء الحظر':'حظر'}</button></span></div>`).join(''):'<div class="empty">مفيش نتائج.</div>';
+  $('#ul').innerHTML=data.length?data.map(u=>`<div class="urow"><span><b>${esc(u.name)}</b>${u.banned?'<span class="tag">موقوف</span>':''}<small dir="ltr">${esc(u.email)}</small></span><span><button class="btn ghost" data-rn="${u.id}" data-n="${esc(u.name)}" style="color:var(--g)">تعديل الاسم</button> <button class="btn ghost" data-pw="${esc(u.email)}" style="color:var(--g)">كلمة سر جديدة</button> <button class="btn del" data-bn="${u.id}" data-b="${u.banned}">${u.banned?'إلغاء الحظر':'حظر'}</button></span></div>`).join(''):'<div class="empty">مفيش نتائج.</div>';
   document.querySelectorAll('[data-rn]').forEach(b=>b.onclick=async()=>{
    const n=prompt('الاسم الجديد',b.dataset.n);if(!n||!n.trim())return;
    const {error}=await sb.rpc('admin_update_user',{p_id:b.dataset.rn,p_name:n.trim(),p_banned:null});
@@ -343,6 +380,18 @@ async function aU(){
    if(error)$('#err').textContent=errMsg(error);else load()});
  };
  $('#uf').onsubmit=e=>{e.preventDefault();load()};
+ $('#ul').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-pw]');if(!b)return;
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد';return}
+  b.disabled=true;
+  const {data,error}=await sb.functions.invoke(PUSH_FN,{body:{mode:'reset_password',email:b.dataset.pw}});
+  let why='';
+  if(error){try{const j=await error.context.json();why=j.error||''}catch(_){}why=why||error.message}else if(data&&data.error)why=data.error;
+  b.disabled=false;delete b.dataset.c;b.textContent='كلمة سر جديدة';
+  if(why){$('#err').textContent='تعذّر: '+why;return}
+  $('#err').textContent='';
+  $('#pwbox').innerHTML=`<div class="okmsg">كلمة السر الجديدة لـ <span dir="ltr">${esc(b.dataset.pw)}</span>:<br><span class="mono">${esc(data.password)}</span> <button class="btn ghost" id="pwc" type="button">نسخ</button><br><small>ابعتها له على واتساب، وقوله يغيّرها من "سجلّي" بعد الدخول.</small></div>`;
+  $('#pwc').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(data.password).then(()=>toast('اتنسخت'))}});
  load();
 }
 async function aT(){
@@ -355,6 +404,7 @@ async function aT(){
  ${tg('s_ap','إرسال تلقائي لما السؤال يفتح','بيوصل لكل المشتركين خلال دقيقة من وقت فتح السؤال',S.auto_push!==false)}
  <label for="s_apt">عنوان الإشعار</label><input id="s_apt" maxlength="60" value="${esc(S.auto_push_title||'')}">
  <label for="s_apb">نص الإشعار</label><input id="s_apb" maxlength="160" value="${esc(S.auto_push_body||'')}"></div>
+ <div class="panel"><h2>الدعم</h2><p class="hint">رقم واتساب بيظهر في "نسيت كلمة السر" عشان المشترك يكلّمك. اكتبه بكود الدولة من غير + (مثال: 201012345678).</p><label for="s_wa">رقم واتساب الدعم</label><input id="s_wa" dir="ltr" inputmode="numeric" value="${esc(S.support_whatsapp||'')}"></div>
  <div class="panel"><h2>التحكم في المسابقة</h2>
  ${tg('s_co','استقبال الإجابات','لو اتقفل، المشتركين مش هيقدروا يرسلوا إجابات',S.contest_open!==false)}
  ${tg('s_ro','التسجيل الجديد','لو اتقفل، محدش جديد يقدر يعمل حساب',S.registration_open!==false)}</div>
@@ -366,13 +416,13 @@ async function aT(){
  <div class="err" id="err" role="alert"></div><button class="btn" id="sv" style="width:100%">حفظ الإعدادات</button></form><div id="more"></div>`;
  $('#sf').onsubmit=async e=>{e.preventDefault();const er=$('#err');er.textContent='';$('#sv').disabled=true;
   const w=$('#s_dw').value;
-  const rows=[['announcement',{on:$('#s_ann').checked,text:$('#s_at').value.trim()}],['auto_push',$('#s_ap').checked],['auto_push_title',$('#s_apt').value.trim()||'سؤال اليوم نزل 🌙'],['auto_push_body',$('#s_apb').value.trim()||'ادخل جاوب دلوقتي وخد النقاط.'],['contest_open',$('#s_co').checked],['registration_open',$('#s_ro').checked],['leaderboard_public',$('#s_lp').checked],['leaderboard_limit',+$('#s_ll').value],['default_points',+$('#s_dp').value||1],['default_winners',w===''?null:+w]].map(([key,value])=>({key,value}));
+  const rows=[['announcement',{on:$('#s_ann').checked,text:$('#s_at').value.trim()}],['auto_push',$('#s_ap').checked],['auto_push_title',$('#s_apt').value.trim()||'سؤال اليوم نزل 🌙'],['auto_push_body',$('#s_apb').value.trim()||'ادخل جاوب دلوقتي وخد النقاط.'],['support_whatsapp',$('#s_wa').value.trim()],['contest_open',$('#s_co').checked],['registration_open',$('#s_ro').checked],['leaderboard_public',$('#s_lp').checked],['leaderboard_limit',+$('#s_ll').value],['default_points',+$('#s_dp').value||1],['default_winners',w===''?null:+w]].map(([key,value])=>({key,value}));
   const {error}=await sb.from('settings').upsert(rows,{onConflict:'key'});
   if(error){er.textContent='تعذّر الحفظ: '+error.message;$('#sv').disabled=false;return}
   await loadSettings();await render();
   $('#view').insertAdjacentHTML('afterbegin','<div class="okmsg">تم حفظ الإعدادات.</div>')};
  $('#ex').onclick=async()=>{const {data,error}=await sb.rpc('leaderboard');if(error||!data)return;
-  const csv='\ufeffالترتيب,الاسم,النقاط\n'+data.map((r,i)=>`${i+1},"${String(r.name).replace(/"/g,'""')}",${r.points}`).join('\n');
+  const csv='\ufeffالترتيب,الاسم,النقاط\n'+data.map(r=>`${r.rnk},"${String(r.name).replace(/"/g,'""')}",${r.points}`).join('\n');
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));l.download='leaderboard.csv';l.click()};
  const [{data:ad},{data:ss}]=await Promise.all([sb.rpc('list_admins'),sb.from('seasons').select('*').order('id',{ascending:false})]);
  const mine=(ad||[]).find(x=>me&&x.email&&x.email.toLowerCase()==(me.email||'').toLowerCase()),owner=!!(mine&&mine.is_owner);
