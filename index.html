@@ -21,10 +21,10 @@ button,input,select,textarea{font:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 /* الهيدر */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{height:48px;width:auto;display:block}
-.brand b{font-size:1.25rem;line-height:1.2}
+.brand img{height:38px;width:auto;display:block}
+.brand b{font-size:1.1rem;line-height:1.2}
 .pill{font-size:.75rem;border:1px solid var(--line);border-radius:20px;padding:0 10px;color:var(--muted);background:#fff}
 .bar-end{display:flex;align-items:center;gap:10px}
 #who{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.95rem}
@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit}
 .annb{background:var(--dark);color:#f6f0e6;text-align:center;padding:9px 14px;font-weight:600;font-size:.95rem}
 .netb{position:sticky;top:0;z-index:60;background:var(--bad);color:#fff;text-align:center;padding:8px;font-weight:600}
 /* الهيرو */
-.hero{padding:34px 0 6px}
+.hero{padding:34px 0 6px;position:relative;overflow:hidden}
 .bism{font-family:Amiri,serif;color:var(--gold);font-size:1.35rem;line-height:1.2;margin-bottom:6px}
 .chip{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:20px;padding:1px 14px;font-size:.85rem;font-weight:600}
 .hero h1{font-size:clamp(2rem,7.5vw,3.5rem);line-height:1.25;margin:12px 0 6px;letter-spacing:-.5px}
@@ -78,7 +78,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);box-sh
 .err{color:var(--bad);min-height:1.5em;margin:6px 0}
 .okmsg{color:var(--ok);font-weight:700;margin:10px 0;padding:10px 14px;background:#e6f4e8;border-radius:14px}
 .empty{padding:26px;text-align:center;color:var(--muted)}
-.empty::before{content:"\06DE";display:block;font-size:2.2rem;color:var(--gold)}
+.empty::before{content:"";display:block;width:46px;height:66px;margin:0 auto 8px;background:url(logo.png) center/contain no-repeat;opacity:.9}
 .note{border-inline-start:4px solid var(--gold);background:var(--mint);padding:10px 14px;border-radius:14px;margin-bottom:10px}
 .note.new{border-color:var(--acc);background:var(--accbg)}
 .note small,.hist small{color:var(--muted)}
@@ -120,6 +120,21 @@ tbody tr:nth-child(3) td{background:#f8e6d6}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:30px;z-index:70;animation:rise .4s both;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .ft{text-align:center;color:var(--muted);padding:30px 14px 46px;font-size:.9rem}
 .ft span{color:var(--gold)}
+.top,.hero,main,.ft,#ann{position:relative;z-index:1}
+.top{z-index:30}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky i{position:absolute;top:-24px;width:var(--s,10px);height:var(--s,10px);background:var(--gold2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:fall var(--d,12s) linear var(--w,0s) infinite}
+@keyframes fall{0%{transform:translate(0,-5vh) rotate(0);opacity:0}10%{opacity:.85}85%{opacity:.55}100%{transform:translate(-70px,105vh) rotate(200deg);opacity:0}}
+.hang{position:absolute;top:-2px;height:auto;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;pointer-events:none}
+.hang.l{left:4%;width:46px}
+.hang.r{left:calc(4% + 80px);width:38px;animation-delay:-2.4s;filter:drop-shadow(0 0 8px rgba(255,176,59,.55))}
+@keyframes sway{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.nbox{position:fixed;top:66px;left:14px;width:min(380px,calc(100vw - 28px));max-height:72vh;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(60,40,20,.22);z-index:45;animation:rise .25s both;overflow:hidden}
+.nb-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.nb-l{padding:12px 14px;overflow:auto;flex:1}
+.nb-f{padding:10px 14px;border-top:1px solid var(--line);text-align:center}
+.fl{height:40px;display:block;margin:0 auto 8px;opacity:.92}
+@media (max-width:520px){.brand img{height:34px}.hang.l{width:34px;left:2%}.hang.r{display:none}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media (max-width:520px){.row2{grid-template-columns:1fr}.brand b{font-size:1.05rem}.pill{display:none}.panel{padding:18px 14px;border-radius:20px}}
@@ -127,17 +142,19 @@ tbody tr:nth-child(3) td{background:#f8e6d6}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><i style="left:43%;--s:9px;--d:17s;--w:-1s"></i><i style="left:11%;--s:7px;--d:16s;--w:-18s"></i><i style="left:9%;--s:9px;--d:11s;--w:-2s"></i><i style="left:57%;--s:13px;--d:12s;--w:-7s"></i><i style="left:13%;--s:13px;--d:11s;--w:-18s"></i><i style="left:17%;--s:9px;--d:20s;--w:-1s"></i><i style="left:75%;--s:13px;--d:11s;--w:-7s"></i><i style="left:7%;--s:9px;--d:15s;--w:-13s"></i><i style="left:20%;--s:7px;--d:20s;--w:-9s"></i><i style="left:73%;--s:9px;--d:12s;--w:-18s"></i><i style="left:75%;--s:9px;--d:16s;--w:-3s"></i><i style="left:72%;--s:7px;--d:20s;--w:-1s"></i><i style="left:81%;--s:9px;--d:18s;--w:-17s"></i><i style="left:56%;--s:11px;--d:18s;--w:-18s"></i></div>
 <header class="top"><div class="wrap hbar"><div class="brand"><img id="logo" src="logo.png" alt="شعار أواب"><div><b>نفحات ربانية</b></div><span class="pill">أواب</span></div><div class="bar-end"><button class="bell" id="bell" aria-label="الإشعارات" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><b id="bc" hidden></b></button><div id="who"></div></div></div></header>
+<div class="nbox" id="nbox" hidden role="dialog" aria-label="الإشعارات"></div>
 <div id="ann"></div>
-<section class="hero"><div class="wrap"><div class="bism">بسم الله الرحمن الرحيم</div><span class="chip">مسابقة رمضان</span><h1>نفحات ربانية.<span>سؤال كل مغرب.</span></h1><p>جاوب بسرعة وبالصح، وأول المجيبين صح كل يوم بياخدوا نقاط. وفي آخر الشهر صاحب أعلى نقاط هو الفايز.</p></div></section>
+<section class="hero"><svg class="hang l" viewBox="0 0 44 78" aria-hidden="true"><path d="M30 0v40" stroke="#c8a25a" stroke-width="1.5"/><g transform="translate(0,34)"><path d="M30 5a15 15 0 1 0 0 30 12 12 0 1 1 0-30z" fill="#ffb03b"/><path d="M33 12l1.6 3.4 3.4 1.6-3.4 1.6L33 22l-1.6-3.4L28 17l3.4-1.6z" fill="#ffb03b"/></g></svg><svg class="hang r" viewBox="0 0 40 92" aria-hidden="true"><path d="M20 0v13" stroke="#c8a25a" stroke-width="2"/><path d="M11 16h18l-3-6H14z" fill="#c8a25a"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#ffb03b" stroke="#c8a25a" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#7a5a12" stroke-width="1.2" fill="none" opacity=".5"/><path d="M14 72h12l-2 6h-8z" fill="#c8a25a"/><path d="M20 78v9" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#c8a25a"/></svg><div class="wrap"><div class="bism">بسم الله الرحمن الرحيم</div><span class="chip">مسابقة رمضان</span><h1>نفحات ربانية.<span>سؤال كل مغرب.</span></h1><p>جاوب بسرعة وبالصح، وأول المجيبين صح كل يوم بياخدوا نقاط. وفي آخر الشهر صاحب أعلى نقاط هو الفايز.</p></div></section>
 <main class="wrap"><nav id="nav" role="tablist"></nav><div id="view"></div></main>
-<footer class="ft"><span>۞</span> تقبّل الله منا ومنكم صالح الأعمال <span>۞</span><div style="opacity:.6;margin-top:4px;font-size:.8rem">نسخة 7</div></footer>
+<footer class="ft"><img class="fl" src="logo.png" alt="" aria-hidden="true">تقبّل الله منا ومنكم صالح الأعمال<div style="opacity:.6;margin-top:4px;font-size:.8rem">نسخة 8</div></footer>
 <script>
 const sb=supabase.createClient('https://grqbybwrhxiipffmrpwn.supabase.co','sb_publishable_jSPNkpMdoBRbDUmmylCfRw_3pKtwotM');
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
-const ERR={closed:'الوقت انتهى.',not_open:'السؤال لسه ماتفتحش.',already_answered:'أنت جاوبت السؤال ده قبل كده.',login_required:'سجّل دخولك الأول.',bad_choice:'اختيار غير صحيح.',paused:'المسابقة متوقفة مؤقتًا.',banned:'حسابك موقوف عن المشاركة.',not_found:'مفيش حساب بالإيميل ده، لازم يسجّل في الموقع الأول.',last_admin:'مينفعش تشيل آخر مشرف.'};
+const ERR={closed:'الوقت انتهى.',not_open:'السؤال لسه ماتفتحش.',already_answered:'أنت جاوبت السؤال ده قبل كده.',login_required:'سجّل دخولك الأول.',bad_choice:'اختيار غير صحيح.',paused:'المسابقة متوقفة مؤقتًا.',banned:'حسابك موقوف عن المشاركة.',not_found:'مفيش حساب بالإيميل ده، لازم يسجّل في الموقع الأول.',last_admin:'مينفعش تشيل آخر مشرف.',owner_only:'الإجراء ده للمالك بس.',owner_protected:'مينفعش تشيل أو توقف المالك.'};
 const errMsg=e=>{const m=(e&&e.message)||'';for(const k in ERR)if(m.includes(k))return ERR[k];return 'حصل خطأ، جرّب تاني.'};
 let S={announcement:{on:false,text:''},contest_open:true,registration_open:true,leaderboard_public:true,leaderboard_limit:50,default_points:1,default_winners:3,auto_push:true,auto_push_title:'سؤال اليوم نزل 🌙',auto_push_body:'ادخل جاوب دلوقتي وخد النقاط.'};
 let lastRes=null,subSaved=false;
@@ -164,7 +181,7 @@ function shell(){
  $('#nav').innerHTML=tabs.map(t=>`<button role="tab" aria-selected="${t[0]==view}" data-v="${t[0]}">${t[1]}</button>`).join('');
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
  $('#who').innerHTML=me?`<span>${esc(me.user_metadata?.name||me.email)}</span> <button class="btn ghost" id="out">خروج</button>`:'';
- $('#bell').hidden=!me;if(me)refreshBell();
+ $('#bell').hidden=!me;if(!me)$('#nbox').hidden=true;if(me)refreshBell();
  if(me)$('#out').onclick=async()=>{await sb.auth.signOut();await setUser(null);view='q';render()};
 }
 async function render(){
@@ -319,11 +336,11 @@ async function aU(){
   document.querySelectorAll('[data-rn]').forEach(b=>b.onclick=async()=>{
    const n=prompt('الاسم الجديد',b.dataset.n);if(!n||!n.trim())return;
    const {error}=await sb.rpc('admin_update_user',{p_id:b.dataset.rn,p_name:n.trim(),p_banned:null});
-   if(error)$('#err').textContent='تعذّر التعديل: '+error.message;else load()});
+   if(error)$('#err').textContent=errMsg(error);else load()});
   document.querySelectorAll('[data-bn]').forEach(b=>b.onclick=async()=>{
    if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد';return}
    const {error}=await sb.rpc('admin_update_user',{p_id:b.dataset.bn,p_name:null,p_banned:b.dataset.b!='true'});
-   if(error)$('#err').textContent='تعذّر التنفيذ: '+error.message;else load()});
+   if(error)$('#err').textContent=errMsg(error);else load()});
  };
  $('#uf').onsubmit=e=>{e.preventDefault();load()};
  load();
@@ -358,14 +375,15 @@ async function aT(){
   const csv='\ufeffالترتيب,الاسم,النقاط\n'+data.map((r,i)=>`${i+1},"${String(r.name).replace(/"/g,'""')}",${r.points}`).join('\n');
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));l.download='leaderboard.csv';l.click()};
  const [{data:ad},{data:ss}]=await Promise.all([sb.rpc('list_admins'),sb.from('seasons').select('*').order('id',{ascending:false})]);
- $('#more').innerHTML=`<div class="panel"><h2>المشرفين</h2>${(ad||[]).map(x=>`<div class="urow"><span dir="ltr">${esc(x.email)}</span><button class="btn del" data-ra="${esc(x.email)}">إزالة</button></div>`).join('')}
- <form id="af2" style="margin-top:12px"><label for="ae">إيميل مشرف جديد (لازم يكون عنده حساب في الموقع)</label><input id="ae" type="email" required><div class="err" id="aerr" role="alert"></div><button class="btn">إضافة مشرف</button></form></div>
+ const mine=(ad||[]).find(x=>me&&x.email&&x.email.toLowerCase()==(me.email||'').toLowerCase()),owner=!!(mine&&mine.is_owner);
+ $('#more').innerHTML=`<div class="panel"><h2>المشرفين</h2>${(ad||[]).map(x=>`<div class="urow"><span><span dir="ltr">${esc(x.email)}</span>${x.is_owner?' <span class="tag" style="background:var(--gold);color:#2a1a00">المالك</span>':''}</span>${owner&&!x.is_owner?`<button class="btn del" data-ra="${esc(x.email)}">إزالة</button>`:''}</div>`).join('')}
+ ${owner?`<form id="af2" style="margin-top:12px"><label for="ae">إيميل مشرف جديد (لازم يكون عنده حساب في الموقع)</label><input id="ae" type="email" required><div class="err" id="aerr" role="alert"></div><button class="btn">إضافة مشرف</button></form>`:'<p class="hint">إضافة وإزالة المشرفين للمالك بس.</p><div class="err" id="aerr" role="alert"></div>'}</div>
  <div class="panel"><h2>الموسم</h2><p class="hint">بيحفظ ترتيب المتصدرين الحالي في الأرشيف، وبعدين بيصفّر النقاط (بيمسح كل الإجابات).</p>
  <label for="sn">اسم الموسم</label><input id="sn" placeholder="رمضان ١٤٤٨" maxlength="60">
  ${tg('sq','مسح الأسئلة كمان','لو عايز تبدأ بأسئلة جديدة خالص',false)}
  <div class="err" id="serr" role="alert"></div><button class="btn del" id="sa" style="border:1px solid var(--bad);padding:8px 18px;margin-top:8px">أرشفة وبدء موسم جديد</button>
  <h3 style="margin:18px 0 4px">الأرشيف</h3>${(ss&&ss.length)?ss.map(x=>`<div class="urow"><span><b>${esc(x.name)}</b><small>${new Date(x.created_at).toLocaleDateString('ar-EG')}</small></span><span><button class="btn ghost" data-sv="${x.id}" style="color:var(--g)">عرض</button> <button class="btn ghost" data-se="${x.id}" data-sn="${esc(x.name)}" style="color:var(--g)">CSV</button></span></div><div id="sv_${x.id}"></div>`).join(''):'<div class="empty">لسه مفيش مواسم محفوظة.</div>'}</div>`;
- $('#af2').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';
+ if($('#af2'))$('#af2').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';
   const {error}=await sb.rpc('add_admin',{p_email:$('#ae').value});
   if(error)$('#aerr').textContent=errMsg(error);else render()};
  document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=async()=>{
@@ -464,9 +482,24 @@ async function nView(){
  $('#view').innerHTML=`<div class="panel"><h2>الإشعارات</h2>${data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty">مفيش إشعارات لحد دلوقتي.</div>'}</div>`;
  sb.rpc('notif_mark_seen').then(()=>{bellT=Date.now();setBell(0)});
 }
-$('#bell').onclick=()=>{view='n';render()};
+async function loadBox(){
+ const box=$('#nbox');
+ try{
+  const [{data:pr},{data,error}]=await Promise.all([sb.from('profiles').select('notif_seen_at').eq('id',me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(8)]);
+  if(error)throw error;
+  const seen=pr&&pr.notif_seen_at?new Date(pr.notif_seen_at):new Date(0);
+  box.innerHTML=`<div class="nb-h"><b>الإشعارات</b><button class="btn del" id="nbx" aria-label="إغلاق">✕</button></div><div class="nb-l">${data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty" style="padding:18px">مفيش إشعارات لحد دلوقتي.</div>'}</div><div class="nb-f"><button class="btn ghost" id="nball">عرض كل الإشعارات</button></div>`;
+  $('#nbx').onclick=()=>{box.hidden=true};
+  $('#nball').onclick=()=>{box.hidden=true;view='n';render()};
+  sb.rpc('notif_mark_seen').then(()=>{bellT=Date.now();setBell(0)});
+ }catch(e){box.innerHTML='<div class="err" style="padding:16px">تعذّر تحميل الإشعارات.</div>'}
+}
+function openBox(){const b=$('#nbox');if(!b.hidden){b.hidden=true;return}b.hidden=false;b.innerHTML='<div class="empty" style="padding:22px">جاري التحميل…</div>';loadBox()}
+$('#bell').onclick=e=>{e.stopPropagation();openBox()};
+document.addEventListener('click',e=>{const b=$('#nbox');if(b&&!b.hidden&&!b.contains(e.target)&&!e.target.closest('#bell'))b.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nbox').hidden=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
- if(e.data&&e.data.type==='push'){refreshBell(true);toast(e.data.title||'إشعار جديد');if(view=='q'||view=='n')render()}});
+ if(e.data&&e.data.type==='push'){refreshBell(true);toast(e.data.title||'إشعار جديد');if(view=='q'||view=='n')render();if(!$('#nbox').hidden)loadBox()}});
 setInterval(()=>{if(me&&!document.hidden)refreshBell(true)},60000+Math.random()*15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBell()});
 const net=()=>{const b=$('#net');
