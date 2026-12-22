@@ -265,7 +265,7 @@ function shell(){
  const tabs=me?[['q','سؤال اليوم'],['lb','المتصدرين'],['h','سجلّي'],['n','الإشعارات']]:[['login','دخول'],['lb','المتصدرين']];
  if(me&&admin)tabs.push(['a','لوحة التحكم']);
  $('#nav').innerHTML=tabs.map(t=>`<button role="tab" aria-selected="${t[0]==view}" data-v="${t[0]}">${t[1]}</button>`).join('');
- document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+ document.querySelectorAll('#nav [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
  $('#who').innerHTML=me?`<span>${esc(me.user_metadata?.name||me.email)}</span> <button class="btn ghost" id="out">خروج</button>`:'';
  $('#bell').hidden=!me;if(!me)$('#nbox').hidden=true;refreshPush();if(me)refreshBell();
  if(me)$('#out').onclick=async()=>{await sb.auth.signOut();await setUser(null);view='q';render()};
