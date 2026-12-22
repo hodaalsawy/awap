@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نفحات ربانية أواب</title>
+<meta name="theme-color" content="#12403f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#f6f0e6;--card:#fff;--line:#e7dccb;--ink:#1c1612;--muted:#7b6b5f;--dark:#12403f;--dark2:#0d3130;--acc:#b5472a;--accbg:#fbe6da;--gold:#c8a25a;--gold2:#ffb03b;--mint:#f3ece0;--ok:#1b7a2c;--bad:#b3261e;--g:#12403f;--g2:#17595a;--gd:#0d3130}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;min-height:100vh}
+h1,h2,h3{margin:0;font-weight:700}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+/* الهيدر */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:38px;width:auto;display:block}
+.brand b{font-size:1.1rem;line-height:1.2}
+.pill{font-size:.75rem;border:1px solid var(--line);border-radius:20px;padding:0 10px;color:var(--muted);background:#fff}
+.bar-end{display:flex;align-items:center;gap:10px}
+#who{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.95rem}
+#who:empty{display:none}
+.bell{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:.2s}
+.bell:hover{background:var(--accbg);color:var(--acc)}
+.bell b{position:absolute;top:-5px;left:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--acc);color:#fff;font-size:.72rem;display:grid;place-items:center}
+.annb{position:relative;overflow:hidden;background:linear-gradient(90deg,#0d3130,#12403f,#1d6a64,#12403f,#0d3130);background-size:200% 100%;animation:annbg 8s linear infinite;color:#ffe9b8;padding:9px 0;font-weight:700;font-size:1rem;text-shadow:0 0 10px rgba(255,176,59,.9),0 0 22px rgba(255,176,59,.5);border-bottom:2px solid var(--gold)}
+.annb::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+.netb{position:sticky;top:0;z-index:60;background:var(--bad);color:#fff;text-align:center;padding:8px;font-weight:600}
+/* الهيرو */
+.hero{padding:0 0 10px;position:relative;overflow:hidden}
+.bism{font-family:Amiri,serif;color:var(--gold);font-size:1.35rem;line-height:1.2;margin-bottom:6px;animation:glowt 3.5s ease-in-out infinite alternate}
+.chip{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:20px;padding:1px 14px;font-size:.85rem;font-weight:600}
+.hero h1{font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.25;margin:12px 0 6px;letter-spacing:-.5px}
+.hero h1 span{display:block;color:var(--muted)}
+.hero p{max-width:560px;color:var(--muted);margin:0}
+/* التبويبات */
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 12px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:8px 20px;cursor:pointer;font-weight:500;transition:.2s}
+nav button:hover{border-color:var(--acc)}
+nav button[aria-selected=true]{background:var(--accbg);color:var(--acc);border-color:var(--accbg);font-weight:700}
+/* البطاقات */
+#view>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.panel{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 12px 30px rgba(60,40,20,.06);margin-bottom:16px}
+.panel h2{font-size:1.5rem;margin-bottom:10px}
+.panel.dark{background-color:var(--dark);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 6l26 26-26 26L6 32z' fill='none' stroke='%23ffffff' stroke-opacity='.07'/%3E%3C/svg%3E");color:#f6f0e6;border-color:var(--dark2)}
+.panel.dark h2,.panel.dark h3{color:#fff}
+.panel.dark .err{color:#ffb4a9}
+.panel.dark .okmsg{color:#0d3d17}
+.hint{color:var(--muted);margin:0 0 4px}
+label{display:block;font-weight:500;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+/* الأزرار */
+.btn{background:var(--ink);color:#fff;border:0;border-radius:30px;padding:10px 24px;cursor:pointer;font-weight:600;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:var(--acc);transform:translateY(-1px);box-shadow:0 8px 18px rgba(181,71,42,.25)}
+.btn:active{transform:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);padding:6px 16px;box-shadow:none}
+.btn.ghost:hover{background:var(--accbg);color:var(--acc)}
+.btn.del{background:transparent;color:var(--bad);border:0;padding:2px 10px;box-shadow:none}
+.btn.del:hover{background:#fbeaea}
+.btn:disabled{opacity:.6;cursor:wait}
+/* السؤال */
+.opt{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:18px;margin:10px 0;cursor:pointer;background:#fff;color:var(--ink);font-weight:500;font-size:1.05rem;transition:.2s}
+.opt:hover{border-color:var(--acc);transform:translateY(-2px)}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;padding:0}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.cd{display:inline-block;background:var(--gold2);color:#2a1a00;border-radius:30px;padding:2px 20px;font-size:1.6rem;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums;direction:ltr}
+.cd.hot{animation:pulse 1s ease-in-out infinite;background:var(--acc);color:#fff}
+.err{color:var(--bad);min-height:1.5em;margin:6px 0}
+.okmsg{color:var(--ok);font-weight:700;margin:10px 0;padding:10px 14px;background:#e6f4e8;border-radius:14px}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.empty::before{content:"";display:block;width:46px;height:66px;margin:0 auto 8px;background:url(logo.png) center/contain no-repeat;opacity:.9}
+.note{border-inline-start:4px solid var(--gold);background:var(--mint);padding:10px 14px;border-radius:14px;margin-bottom:10px}
+.note.new{border-color:var(--acc);background:var(--accbg)}
+.note small,.hist small{color:var(--muted)}
+/* الجداول */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line)}
+th{background:var(--mint);color:var(--muted);font-weight:600}
+td:first-child{font-size:1.2rem;font-weight:700;width:56px}
+td:last-child{font-weight:700}
+tr.r1 td{background:#fff3d6}tr.r2 td{background:#f1f1f1}tr.r3 td{background:#f8e6d6}
+.seg{display:flex;gap:6px;background:var(--mint);padding:5px;border-radius:30px;overflow-x:auto;margin-bottom:12px}
+.seg button{flex:1 0 auto;white-space:nowrap;border:0;border-radius:24px;padding:8px 16px;background:transparent;cursor:pointer;font-weight:500;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+#view>.seg{margin-bottom:14px}
+.hist{border-bottom:1px dashed var(--line);padding:12px 0}
+.hist:last-child{border:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:var(--mint);border-radius:18px;padding:14px;text-align:center}
+.stat b{display:block;font-size:2rem;color:var(--dark)}
+.bar{height:12px;background:var(--mint);border-radius:8px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d98a6f,var(--acc));border-radius:8px}.bar.c i{background:linear-gradient(90deg,#2e9d43,var(--ok))}
+.urow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+.urow small{display:block;color:var(--muted)}
+.tag{display:inline-block;background:var(--bad);color:#fff;border-radius:8px;padding:0 8px;font-size:.8rem;margin-inline-start:6px}
+.sw-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line);cursor:pointer;margin:0}
+.sw-row small{display:block;font-weight:400;color:var(--muted)}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;border:0;cursor:pointer}
+.sw i{position:absolute;inset:0;background:#d8cfc0;border-radius:30px;transition:.25s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:.25s}
+.sw input:checked+i{background:var(--dark)}
+.sw input:checked+i::after{transform:translateX(-22px)}
+.sw input:focus-visible+i{outline:3px solid var(--gold2);outline-offset:2px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:30px;z-index:70;animation:rise .4s both;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ft{text-align:center;color:var(--muted);padding:30px 14px 46px;font-size:.9rem}
+.ft span{color:var(--gold)}
+.hero,main,.ft,#ann{position:relative;z-index:1}
+.top{position:sticky;top:0;z-index:30}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky i{position:absolute;top:-24px;width:var(--s,10px);height:var(--s,10px);background:var(--gold2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:fall var(--d,12s) linear var(--w,0s) infinite}
+@keyframes fall{0%{transform:translate(0,-5vh) rotate(0);opacity:0}10%{opacity:.85}85%{opacity:.55}100%{transform:translate(-70px,105vh) rotate(200deg);opacity:0}}
+.hang{position:absolute;top:-2px;height:auto;transform-origin:50% 0;animation:sway 5s ease-in-out infinite;pointer-events:none}
+.hang.l{left:4%;width:46px}
+.hang.r{left:calc(4% + 80px);width:38px;animation-delay:-2.4s;filter:drop-shadow(0 0 8px rgba(255,176,59,.55))}
+@keyframes sway{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.nbox{position:fixed;top:66px;left:14px;width:min(380px,calc(100vw - 28px));max-height:72vh;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(60,40,20,.22);z-index:45;animation:rise .25s both;overflow:hidden}
+.nb-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.nb-l{padding:12px 14px;overflow:auto;flex:1}
+.nb-f{padding:10px 14px;border-top:1px solid var(--line);text-align:center}
+.fl{height:40px;display:block;margin:0 auto 8px;opacity:.92}
+@media (max-width:520px){.brand img{height:34px}.hang.l{width:34px;left:2%}.hang.r{display:none}}
+@keyframes shine{0%{left:-40%}60%,100%{left:130%}}
+@keyframes annbg{to{background-position:-200% 0}}
+@keyframes glowt{from{text-shadow:0 0 0 rgba(255,176,59,0)}to{text-shadow:0 0 14px rgba(255,176,59,.85)}}
+@keyframes glow{from{filter:drop-shadow(0 0 4px rgba(255,176,59,.35)) brightness(.95)}to{filter:drop-shadow(0 0 14px rgba(255,176,59,.85)) brightness(1.08)}}
+.lant{animation:sway 5s ease-in-out infinite,glow 3s ease-in-out infinite alternate}
+.mono{font-family:ui-monospace,Consolas,monospace;letter-spacing:1.5px;direction:ltr;display:inline-block;background:#fff;padding:2px 12px;border-radius:10px;font-size:1.15rem}
+a{color:var(--acc)}
+/* شريط الإعلان: النص بيتكرر ويمشي */
+.mq{direction:ltr;overflow:hidden;white-space:nowrap}
+.mqt{display:inline-flex;animation:mq2 20s linear infinite}
+.annb:hover .mqt{animation-play-state:paused}
+.mqg{display:flex;justify-content:space-around;gap:3rem;min-width:100vw;padding-inline:1.5rem}
+.mqg span{direction:rtl;unicode-bidi:isolate;flex:none}
+@keyframes mq2{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* المشهد الرمضاني */
+.hero .wrap{position:relative;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.hero .txt{position:relative;z-index:1}
+.scene{position:absolute;top:0;left:0;width:60%;height:170px;pointer-events:none}
+.scene::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hang{position:absolute;top:2px;height:auto;transform-origin:50% 0;pointer-events:none}
+.cres{animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,176,59,.6))}
+.sky b{position:absolute;top:-90px;width:2px;height:70px;background:linear-gradient(to bottom,transparent,rgba(255,176,59,.95));border-radius:2px;opacity:0;animation:comet var(--d,9s) linear var(--w,0s) infinite}
+@keyframes comet{0%{transform:translate(0,-10vh) rotate(23deg);opacity:0}8%{opacity:.9}60%{opacity:.7}100%{transform:translate(-45vh,110vh) rotate(23deg);opacity:0}}
+/* قسم "ازاي تشارك" في النص */
+.how{text-align:center;padding-top:18px;padding-bottom:6px}
+.how h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:14px}
+.steps{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.steps>div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 10px 24px rgba(60,40,20,.05)}
+.steps b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--accbg);color:var(--acc);font-size:1.3rem}
+.steps h3{font-size:1.1rem;margin-bottom:2px}
+.steps p{margin:0;color:var(--muted);font-size:.95rem}
+body[data-me="1"] .how{display:none}
+/* التخطيط: المحتوى + شريط جانبي */
+.layout{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.side{display:grid;gap:16px;align-content:start}
+.side .panel{margin:0}
+.rules{margin:0;padding-inline-start:20px;color:var(--muted)}
+.rules li{margin-bottom:6px}
+.glowcard{text-align:center;overflow:hidden}
+.glowcard .rk{font-family:Amiri,serif;font-size:2.1rem;color:var(--gold2);text-shadow:0 0 16px rgba(255,176,59,.7);animation:glowt 3s ease-in-out infinite alternate}
+.glowcard svg{width:84px;height:auto;display:block;margin:6px auto;animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+.glowcard p{margin:0;color:#d7cdb9}
+@media (min-width:700px){
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #qf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #qf>:not(.opt){grid-column:1/-1}
+ #qf .opt{margin:0}
+}
+@media (min-width:900px){
+ .hero{padding:0 0 18px}
+ .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;min-height:330px}
+ .scene{position:relative;width:auto;height:310px}
+ .layout{grid-template-columns:minmax(0,1fr) 330px}
+ .side{position:sticky;top:76px;align-self:start}
+ .stat{grid-template-columns:repeat(4,1fr)}
+ #sf,#more{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+ #sf .panel,#more .panel{margin:0}
+ #sf>.err,#sf>#sv{grid-column:1/-1}
+ .panel.dark{padding:28px}
+}
+@media (min-width:1400px){html{font-size:17px}}
+.layout[data-view=a]{grid-template-columns:minmax(0,1fr)}
+.layout[data-view=a] .side{display:none}
+@media (prefers-reduced-motion:reduce){.mqt{animation:none}.mqg:nth-child(2){display:none}.mqg span:nth-child(n+2){display:none}.mqg{justify-content:center;min-width:100%}}
+.pushb{background:var(--acc);padding:8px 16px;font-size:.9rem;animation:pulse 2.4s ease-in-out infinite}
+.pushb .ts{display:none}
+@media (max-width:520px){.pushb{padding:6px 12px;font-size:.8rem}.pushb .tl{display:none}.pushb .ts{display:inline}#who span{display:none}}
+.sky.front{z-index:20;opacity:.85}
+/* حبل الفوانيس بعرض الشاشة */
+.garland{position:relative;height:124px;overflow:hidden;pointer-events:none}
+.garland::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 12%,var(--gold) 88%,transparent)}
+.gl{width:var(--w);margin-left:calc(var(--w)*-.5)}
+.tk{position:absolute;width:var(--s,6px);height:var(--s,6px);background:var(--gold2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twk 3s ease-in-out infinite;animation-delay:var(--w2,0s)}
+@keyframes twk{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.art{display:none}
+@media (min-width:900px){.art{display:grid;place-items:center}.art svg{width:min(270px,100%);height:auto;animation:flt 7s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,176,59,.55))}}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@media (max-width:1199px){.gl.g-d{display:none}}
+@media (max-width:699px){.gl.g-t,.gl.g-d{display:none}.garland{height:96px}.gl{width:calc(var(--w)*.8);margin-left:calc(var(--w)*-.4)}.cres.gl{width:calc(var(--w)*.8)}}
+/* منع ظهور بحث/تحديد النص عند الضغط على الأزرار */
+html{-webkit-tap-highlight-color:transparent}
+button,nav,.top,.opt,.seg,.sw-row,.bell,.steps,.chip,.pill,.cd,.note.new{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea,select,td,th,.mono{-webkit-user-select:text;user-select:text}
+.radio{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.rd-fab{position:relative;width:56px;height:56px;border-radius:50%;border:0;background:var(--dark);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);font-size:1.4rem;transition:transform .2s}
+.rd-fab:hover{transform:scale(1.07)}
+.rd-fab .eq{position:absolute;left:0;right:0;bottom:7px;display:none;justify-content:center;gap:3px;height:12px;align-items:flex-end}
+.rd-fab.on .eq{display:flex}.rd-fab.on .ic{transform:translateY(-4px)}
+.eq i{width:3px;height:4px;background:var(--gold2);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.rd-card{width:min(320px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 50px rgba(60,40,20,.25);padding:14px;animation:rise .25s both}
+.rd-h{display:flex;justify-content:space-between;align-items:center}
+.rd-h button{border:0;background:none;cursor:pointer;font-size:1.1rem;color:var(--muted)}
+.rd-now{font-weight:700;margin:4px 0 10px;min-height:1.6em}
+.rd-c{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:10px}
+.rd-c button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
+.rd-c button.big{width:56px;height:56px;background:var(--ink);color:#fff;border:0;font-size:1.3rem}
+input[type=range]{padding:0;border:0;accent-color:var(--acc)}
+.rd-l{max-height:160px;overflow:auto;margin-top:10px;display:grid;gap:4px}
+.rd-t{text-align:right;border:0;background:var(--mint);border-radius:12px;padding:6px 12px;cursor:pointer}
+.rd-t.cur{background:var(--accbg);color:var(--acc);font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}.brand b{font-size:1.05rem}.pill{display:none}.panel{padding:18px 14px;border-radius:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i style="left:22%;--s:13px;--d:21s;--w:-13s"></i><i style="left:82%;--s:10px;--d:17s;--w:-6s"></i><i style="left:61%;--s:8px;--d:18s;--w:-16s"></i><i style="left:31%;--s:6px;--d:10s;--w:-11s"></i><i style="left:75%;--s:13px;--d:11s;--w:-4s"></i><i style="left:97%;--s:8px;--d:13s;--w:-1s"></i><i style="left:56%;--s:13px;--d:19s;--w:-14s"></i><i style="left:5%;--s:10px;--d:18s;--w:-15s"></i><i style="left:89%;--s:6px;--d:20s;--w:-11s"></i><i style="left:3%;--s:8px;--d:21s;--w:-2s"></i><i style="left:16%;--s:6px;--d:17s;--w:-5s"></i><b style="left:100%;--d:14s;--w:-5s"></b><b style="left:81%;--d:12s;--w:-2s"></b></div><div class="sky front" aria-hidden="true"><i style="left:24%;--s:5px;--d:17s;--w:-7s"></i><i style="left:10%;--s:7px;--d:13s;--w:-18s"></i><i style="left:94%;--s:5px;--d:11s;--w:-17s"></i><i style="left:61%;--s:11px;--d:13s;--w:-10s"></i><i style="left:19%;--s:11px;--d:14s;--w:-11s"></i><i style="left:58%;--s:11px;--d:15s;--w:-15s"></i><i style="left:50%;--s:9px;--d:10s;--w:-2s"></i><i style="left:21%;--s:11px;--d:10s;--w:-15s"></i><i style="left:9%;--s:7px;--d:19s;--w:-19s"></i><i style="left:41%;--s:5px;--d:12s;--w:-5s"></i><i style="left:81%;--s:9px;--d:15s;--w:-11s"></i><b style="left:69%;--d:10s;--w:-1s"></b></div>
+<header class="top"><div class="wrap hbar"><div class="brand"><img id="logo" src="logo.png" alt="شعار أواب"><div><b>نفحات ربانية</b></div><span class="pill">أواب</span></div><div class="bar-end"><button class="btn pushb" id="pushbtn" hidden><span class="tl">🔔 فعّل الإشعارات</span><span class="ts">🔔 فعّل</span></button><button class="bell" id="bell" aria-label="الإشعارات" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><b id="bc" hidden></b></button><div id="who"></div></div></div></header>
+<div class="radio" id="radio" hidden><div class="rd-card" id="rdcard" hidden><div class="rd-h"><b>راديو نفحات ربانية</b><button id="rdx" aria-label="إغلاق">✕</button></div><div class="rd-now" id="rdnow">—</div><div class="rd-c"><button id="rdp" aria-label="السابق">⏮</button><button id="rdpl" class="big" aria-label="تشغيل">▶</button><button id="rdn" aria-label="التالي">⏭</button></div><input id="rdv" type="range" min="0" max="1" step="0.05" aria-label="مستوى الصوت"><div class="rd-l" id="rdl"></div></div><button class="rd-fab" id="rdfab" aria-label="الراديو"><span class="eq"><i></i><i></i><i></i></span><span class="ic">🎧</span></button></div>
+<div class="nbox" id="nbox" hidden role="dialog" aria-label="الإشعارات"></div>
+<div id="ann"></div>
+<section class="hero"><div class="garland" aria-hidden="true"><i class="tk" style="left:32%;top:89px;--s:5px;--w2:-1.1s"></i><i class="tk" style="left:79%;top:74px;--s:4px;--w2:-1.8s"></i><i class="tk" style="left:62%;top:47px;--s:5px;--w2:-0.6s"></i><i class="tk" style="left:93%;top:74px;--s:8px;--w2:-1.2s"></i><i class="tk" style="left:21%;top:43px;--s:5px;--w2:-2.6s"></i><i class="tk" style="left:68%;top:63px;--s:4px;--w2:-2.0s"></i><i class="tk" style="left:10%;top:34px;--s:4px;--w2:-0.9s"></i><i class="tk" style="left:5%;top:48px;--s:8px;--w2:-1.8s"></i><i class="tk" style="left:51%;top:68px;--s:8px;--w2:-2.2s"></i><i class="tk" style="left:75%;top:70px;--s:5px;--w2:-2.6s"></i><i class="tk" style="left:14%;top:18px;--s:5px;--w2:-1.5s"></i><i class="tk" style="left:35%;top:100px;--s:8px;--w2:-2.3s"></i><i class="tk" style="left:40%;top:67px;--s:8px;--w2:-1.7s"></i><i class="tk" style="left:70%;top:88px;--s:8px;--w2:-1.8s"></i><i class="tk" style="left:45%;top:17px;--s:6px;--w2:-3.0s"></i><i class="tk" style="left:87%;top:34px;--s:6px;--w2:-2.9s"></i><i class="tk" style="left:75%;top:86px;--s:4px;--w2:-2.1s"></i><i class="tk" style="left:29%;top:95px;--s:6px;--w2:-0.9s"></i><svg class="hang cres gl g-m" style="left:50%;--w:60px;animation-delay:-1s" viewBox="0 0 44 78" aria-hidden="true"><path d="M23.7 0v40" stroke="#c8a25a" stroke-width="1.5"/><g transform="translate(0,34)"><path d="M23.7 5.47A15 15 0 1 0 33.08 27.35A12 12 0 1 1 23.7 5.47z" fill="#ffb03b"/><path d="M27 14.5l1.2 3.3 3.3 1.2-3.3 1.2L27 23.5l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#ffb03b"/></g></svg><svg class="hang lant gl g-m" style="left:6%;--w:38px;animation-delay:-1.0s" viewBox="0 0 40 100" aria-hidden="true"><path d="M20 0v21" stroke="#c8a25a" stroke-width="2"/><g transform="translate(0,8)"><path d="M11 16h18l-3-6H14z" fill="#c8a25a"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#ffb03b" stroke="#c8a25a" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 72h12l-2 6h-8z" fill="#c8a25a"/><path d="M20 78v9" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#c8a25a"/></g></svg><svg class="hang lant gl g-d" style="left:14%;--w:34px;animation-delay:-2.6s" viewBox="0 0 40 114" aria-hidden="true"><path d="M20 0v35" stroke="#a8442a" stroke-width="2"/><g transform="translate(0,22)"><path d="M13 16h14l-2-5H15z" fill="#a8442a"/><ellipse cx="20" cy="44" rx="15" ry="27" fill="#e0734a" stroke="#a8442a" stroke-width="2"/><path d="M20 17v54M10 26c-4 12-4 24 0 36M30 26c4 12 4 24 0 36" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 71h12l-2 6h-8z" fill="#a8442a"/><path d="M20 77v10" stroke="#a8442a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#a8442a"/></g></svg><svg class="hang lant gl g-t" style="left:22%;--w:32px;animation-delay:-0.6s" viewBox="0 0 40 92" aria-hidden="true"><path d="M20 0v13" stroke="#17706b" stroke-width="2"/><g transform="translate(0,0)"><circle cx="20" cy="14" r="2.5" fill="#17706b"/><path d="M9 28q11-20 22 0z" fill="#17706b"/><rect x="10" y="28" width="20" height="36" rx="2" fill="#2fa39d" stroke="#17706b" stroke-width="2"/><path d="M16.7 28v36M23.4 28v36" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><rect x="8" y="64" width="24" height="6" rx="2" fill="#17706b"/><path d="M20 70v12" stroke="#17706b" stroke-width="2"/><circle cx="20" cy="85" r="2.5" fill="#17706b"/></g></svg><svg class="hang lant gl g-m" style="left:30%;--w:44px;animation-delay:-3.4s" viewBox="0 0 40 98" aria-hidden="true"><path d="M20 0v19" stroke="#c8a25a" stroke-width="2"/><g transform="translate(0,6)"><circle cx="20" cy="16" r="3" fill="#c8a25a"/><polygon points="20.0,19.0 25.4,31.1 37.7,26.3 32.9,38.6 45.0,44.0 32.9,49.4 37.7,61.7 25.4,56.9 20.0,69.0 14.6,56.9 2.3,61.7 7.1,49.4 -5.0,44.0 7.1,38.6 2.3,26.3 14.6,31.1" fill="#ffb03b" stroke="#c8a25a" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="44" r="7" fill="#fff6d6" opacity=".75"/><path d="M20 68v14" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="85" r="2.5" fill="#c8a25a"/></g></svg><svg class="hang lant gl g-d" style="left:38%;--w:32px;animation-delay:-1.8s" viewBox="0 0 40 112" aria-hidden="true"><path d="M20 0v33" stroke="#5d3c8f" stroke-width="2"/><g transform="translate(0,20)"><circle cx="20" cy="14" r="2.5" fill="#5d3c8f"/><path d="M9 68V38q0-14 11-22 11 8 11 22v30z" fill="#9b72d0" stroke="#5d3c8f" stroke-width="2"/><path d="M14 66V40q0-9 6-14 6 5 6 14v26z" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><rect x="7" y="68" width="26" height="5" rx="2" fill="#5d3c8f"/><path d="M20 73v10" stroke="#5d3c8f" stroke-width="2"/><circle cx="20" cy="86" r="2.5" fill="#5d3c8f"/></g></svg><svg class="hang lant gl g-d" style="left:62%;--w:34px;animation-delay:-4.2s" viewBox="0 0 40 96" aria-hidden="true"><path d="M20 0v17" stroke="#237a50" stroke-width="2"/><g transform="translate(0,4)"><path d="M11 16h18l-3-6H14z" fill="#237a50"/><path d="M10 18h20q6 14 4 24c-1 12-8 22-14 28-6-6-13-16-14-28q-2-10 4-24z" fill="#4cbf86" stroke="#237a50" stroke-width="2"/><path d="M20 18v52M10 18c-2 18 3 40 10 52M30 18c2 18-3 40-10 52" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 72h12l-2 6h-8z" fill="#237a50"/><path d="M20 78v9" stroke="#237a50" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#237a50"/></g></svg><svg class="hang lant gl g-m" style="left:70%;--w:36px;animation-delay:-2.1s" viewBox="0 0 40 110" aria-hidden="true"><path d="M20 0v31" stroke="#c8a25a" stroke-width="2"/><g transform="translate(0,18)"><path d="M13 16h14l-2-5H15z" fill="#c8a25a"/><ellipse cx="20" cy="44" rx="15" ry="27" fill="#ffb03b" stroke="#c8a25a" stroke-width="2"/><path d="M20 17v54M10 26c-4 12-4 24 0 36M30 26c4 12 4 24 0 36" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><path d="M14 71h12l-2 6h-8z" fill="#c8a25a"/><path d="M20 77v10" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="89" r="2.5" fill="#c8a25a"/></g></svg><svg class="hang lant gl g-t" style="left:78%;--w:40px;animation-delay:-0.3s" viewBox="0 0 40 94" aria-hidden="true"><path d="M20 0v15" stroke="#a8442a" stroke-width="2"/><g transform="translate(0,2)"><circle cx="20" cy="16" r="3" fill="#a8442a"/><polygon points="20.0,19.0 25.4,31.1 37.7,26.3 32.9,38.6 45.0,44.0 32.9,49.4 37.7,61.7 25.4,56.9 20.0,69.0 14.6,56.9 2.3,61.7 7.1,49.4 -5.0,44.0 7.1,38.6 2.3,26.3 14.6,31.1" fill="#e0734a" stroke="#a8442a" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="44" r="7" fill="#fff6d6" opacity=".75"/><path d="M20 68v14" stroke="#a8442a" stroke-width="2"/><circle cx="20" cy="85" r="2.5" fill="#a8442a"/></g></svg><svg class="hang lant gl g-d" style="left:86%;--w:32px;animation-delay:-3.0s" viewBox="0 0 40 108" aria-hidden="true"><path d="M20 0v29" stroke="#c8a25a" stroke-width="2"/><g transform="translate(0,16)"><circle cx="20" cy="14" r="2.5" fill="#c8a25a"/><path d="M9 28q11-20 22 0z" fill="#c8a25a"/><rect x="10" y="28" width="20" height="36" rx="2" fill="#ffb03b" stroke="#c8a25a" stroke-width="2"/><path d="M16.7 28v36M23.4 28v36" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><rect x="8" y="64" width="24" height="6" rx="2" fill="#c8a25a"/><path d="M20 70v12" stroke="#c8a25a" stroke-width="2"/><circle cx="20" cy="85" r="2.5" fill="#c8a25a"/></g></svg><svg class="hang lant gl g-m" style="left:94%;--w:34px;animation-delay:-1.4s" viewBox="0 0 40 100" aria-hidden="true"><path d="M20 0v21" stroke="#17706b" stroke-width="2"/><g transform="translate(0,8)"><circle cx="20" cy="14" r="2.5" fill="#17706b"/><path d="M9 68V38q0-14 11-22 11 8 11 22v30z" fill="#2fa39d" stroke="#17706b" stroke-width="2"/><path d="M14 66V40q0-9 6-14 6 5 6 14v26z" stroke="#5a3a08" stroke-width="1.2" fill="none" opacity=".45"/><rect x="7" y="68" width="26" height="5" rx="2" fill="#17706b"/><path d="M20 73v10" stroke="#17706b" stroke-width="2"/><circle cx="20" cy="86" r="2.5" fill="#17706b"/></g></svg></div><div class="wrap"><div class="txt"><div class="bism">بسم الله الرحمن الرحيم</div><span class="chip">مسابقة رمضان</span><h1>نفحات ربانية.<span>سؤال كل مغرب.</span></h1><p>جاوب بسرعة وبالصح، وأول المجيبين صح كل يوم بياخدوا نقاط. وفي آخر الشهر صاحب أعلى نقاط هو الفايز.</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 220 220"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb03b"/></linearGradient></defs><g transform="translate(-6,-6) scale(6.4)"><path d="M23.7 5.47A15 15 0 1 0 33.08 27.35A12 12 0 1 1 23.7 5.47z" fill="url(#cg)"/><path d="M27 14.5l1.2 3.3 3.3 1.2-3.3 1.2L27 23.5l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="url(#cg)"/></g><path d="M196 34l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z" fill="#ffb03b"/><path d="M30 150l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#ffd27a"/></svg></div></div></section>
+<section class="how wrap"><h2>ازاي تشارك؟</h2><div class="steps"><div><b>١</b><h3>سجّل حسابك</h3><p>باسمك وإيميلك، من غير أي تأكيد.</p></div><div><b>٢</b><h3>جاوب أول ما السؤال ينزل</h3><p>كل مغرب في رمضان، والسرعة بتفرق.</p></div><div><b>٣</b><h3>اكسب نقاط</h3><p>أول المجيبين بالصح بياخدوا النقاط.</p></div></div></section>
+<main class="wrap"><nav id="nav" role="tablist"></nav><div class="layout"><div id="view"></div><aside class="side" aria-label="معلومات المسابقة"><div class="panel"><h2>قواعد المسابقة</h2><ul class="rules"><li>سؤال جديد كل مغرب في رمضان.</li><li>أول المجيبين بالصح بياخدوا نقاط، والترتيب بالثانية.</li><li>النتيجة صح ولا غلط بتظهر بعد انتهاء الوقت.</li><li>نفس النقاط يعني نفس المرتبة.</li><li>في آخر الشهر صاحب أعلى نقاط هو الفايز.</li></ul></div><div class="panel dark glowcard"><div class="rk">رمضان كريم</div><svg viewBox="0 0 44 78" aria-hidden="true"><path d="M23.7 0v40" stroke="#c8a25a" stroke-width="1.5"/><g transform="translate(0,34)"><path d="M23.7 5.47A15 15 0 1 0 33.08 27.35A12 12 0 1 1 23.7 5.47z" fill="#ffb03b"/><path d="M27 14.5l1.2 3.3 3.3 1.2-3.3 1.2L27 23.5l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#ffb03b"/></g></svg><p>تقبّل الله منا ومنكم</p></div></aside></div></main>
+<footer class="ft"><img class="fl" src="logo.png" alt="" aria-hidden="true">تقبّل الله منا ومنكم صالح الأعمال<div style="opacity:.6;margin-top:4px;font-size:.8rem">نسخة 16</div></footer>
+<script>
+const sb=supabase.createClient('https://grqbybwrhxiipffmrpwn.supabase.co','sb_publishable_jSPNkpMdoBRbDUmmylCfRw_3pKtwotM');
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'medium'});
+const fmtP=iso=>{const d=new Date(iso),m=/\.(\d+)/.exec(String(iso)),f=((m?m[1]:'')+'000000').slice(0,6);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour12:false})+'.'+f};
+const ERR={closed:'الوقت انتهى.',not_open:'السؤال لسه ماتفتحش.',already_answered:'أنت جاوبت السؤال ده قبل كده.',login_required:'سجّل دخولك الأول.',bad_choice:'اختيار غير صحيح.',paused:'المسابقة متوقفة مؤقتًا.',banned:'حسابك موقوف عن المشاركة.',not_found:'مفيش حساب بالإيميل ده، لازم يسجّل في الموقع الأول.',last_admin:'مينفعش تشيل آخر مشرف.',owner_only:'الإجراء ده للمالك بس.',owner_protected:'مينفعش تشيل أو توقف المالك.'};
+const errMsg=e=>{const m=(e&&e.message)||'';for(const k in ERR)if(m.includes(k))return ERR[k];return 'حصل خطأ، جرّب تاني.'};
+let S={announcement:{on:false,text:''},contest_open:true,registration_open:true,leaderboard_public:true,leaderboard_limit:50,default_points:1,default_winners:3,support_whatsapp:'',welcome_on:true,welcome_mode:'session',radio_on:true,auto_push:true,auto_results:true,auto_push_title:'سؤال اليوم نزل 🌙',auto_push_body:'ادخل جاوب دلوقتي وخد النقاط.'};
+let lastRes=null,subSaved=false,clockOff=0;
+const nowS=()=>Date.now()+clockOff;
+async function syncClock(){try{const t0=Date.now();const {data}=await sb.rpc('server_time');const t1=Date.now();if(data)clockOff=new Date(data).getTime()+(t1-t0)/2-t1}catch(e){}}
+let me=null,admin=false,view='q',mode='in',tm=null,rid=0;
+const clear=()=>{clearInterval(tm);clearTimeout(tm)};
+
+async function loadSettings(){
+ try{const {data}=await sb.from('settings').select('key,value');(data||[]).forEach(r=>S[r.key]=r.value)}catch(e){}
+ const a=S.announcement||{};
+ $('#ann').innerHTML=a.on&&a.text?`<div class="annb"><div class="mq"><div class="mqt" style="animation-duration:${Math.max(18,a.text.length*1.2)}s">${[0,1].map(()=>`<div class="mqg">${[0,1,2,3].map(()=>`<span>✦ ${esc(a.text)} ✦</span>`).join('')}</div>`).join('')}</div></div></div>`:'';
+}
+async function init(){
+ await Promise.all([loadSettings(),syncClock()]);setInterval(syncClock,600000);await loadAudio();
+ const {data}=await sb.auth.getSession();
+ await setUser(data.session&&data.session.user);render();
+}
+async function setUser(u){
+ me=u||null;admin=false;lastRes=null;subSaved=false;
+ if(!me)welcomed=false;
+ if(me){try{const {data}=await sb.rpc('is_admin');admin=data===true}catch(e){}}
+ if(me)maybeWelcome();
+}
+function shell(){
+ const tabs=me?[['q','سؤال اليوم'],['lb','المتصدرين'],['h','سجلّي'],['n','الإشعارات']]:[['login','دخول'],['lb','المتصدرين']];
+ if(me&&admin)tabs.push(['a','لوحة التحكم']);
+ $('#nav').innerHTML=tabs.map(t=>`<button role="tab" aria-selected="${t[0]==view}" data-v="${t[0]}">${t[1]}</button>`).join('');
+ document.querySelectorAll('#nav [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+ $('#who').innerHTML=me?`<span>${esc(me.user_metadata?.name||me.email)}</span> <button class="btn ghost" id="out">خروج</button>`:'';
+ $('#bell').hidden=!me;if(!me)$('#nbox').hidden=true;refreshPush();if(me)refreshBell();
+ if(me)$('#out').onclick=async()=>{await sb.auth.signOut();await setUser(null);view='q';render()};
+}
+async function render(){
+ const my=++rid;if(!me&&view=='q')view='login';document.querySelector('.layout').dataset.view=view;document.body.dataset.me=me?1:0;clear();shell();const v=$('#view');
+ v.innerHTML='<div class="empty">جاري التحميل…</div>';
+ try{
+  if(view=='login'||(view=='q'&&!me))return authView();
+  if(view=='q'){await qView();addNotif();return}
+  if(view=='n'){await nView();addNotif();return}
+  if(view=='lb')return await lbView();
+  if(view=='h')return await hView();
+  if(view=='a')return await aView();
+ }catch(e){v.innerHTML='<div class="panel"><div class="err">تعذّر التحميل، هنحاول تاني تلقائيًا.</div><button class="btn" id="rt">إعادة المحاولة</button></div>';$('#rt').onclick=()=>render();tm=setTimeout(()=>{if(my===rid)render()},4000+Math.random()*4000)}
+}
+
+function authView(){
+ const up=mode=='up'&&S.registration_open!==false;
+ $('#view').innerHTML=`<div class="panel" style="max-width:400px;margin:auto"><h2>${up?'حساب جديد':'تسجيل الدخول'}</h2><p>سجّل دخولك عشان يظهرلك سؤال اليوم.</p>${S.registration_open===false?'<p class="err">التسجيل الجديد مقفول حاليًا.</p>':''}
+ <div class="seg"><button data-m="in" aria-pressed="${!up}">دخول</button>${S.registration_open===false?'':`<button data-m="up" aria-pressed="${up}">حساب جديد</button>`}</div>
+ <form id="af">${up?'<label for="nm">الاسم (هيظهر في لوحة المتصدرين)</label><input id="nm" required maxlength="40">':''}
+ <label for="em">الإيميل</label><input id="em" type="email" required autocomplete="username">
+ <label for="pw">كلمة السر</label><input id="pw" type="password" required minlength="6" autocomplete="${up?'new-password':'current-password'}">
+ <div class="err" id="err" role="alert"></div><button class="btn" style="width:100%">${up?'إنشاء الحساب':'دخول'}</button></form>${up?'':'<p style="margin:14px 0 0;text-align:center"><a href="#" id="fp">نسيت كلمة السر؟</a></p>'}</div>`;
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
+ if($('#fp'))$('#fp').onclick=e=>{e.preventDefault();const em=($('#em').value||'').trim(),num=String(S.support_whatsapp||'').replace(/\D/g,''),msg='نسيت كلمة السر في مسابقة نفحات ربانية أواب.'+(em?' إيميلي: '+em:'');
+  if(num)window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+  else $('#err').textContent='كلّم إدارة المسابقة وقولهم إيميلك عشان يرجّعوا لك الحساب.'};
+ $('#af').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('.btn');btn.disabled=true;$('#err').textContent='';
+  const email=$('#em').value.trim(),password=$('#pw').value;
+  const r=up?await sb.auth.signUp({email,password,options:{data:{name:$('#nm').value.trim()}}}):await sb.auth.signInWithPassword({email,password});
+  if(r.error){$('#err').textContent=up?(r.error.message.includes('registered')?'الإيميل ده مسجّل قبل كده.':'تعذّر إنشاء الحساب، راجع البيانات.'):'الإيميل أو كلمة السر غير صحيحة.';btn.disabled=false;return}
+  if(!r.data.session){$('#err').textContent='اتبعتلك رسالة تأكيد على الإيميل.';btn.disabled=false;return}
+  await setUser(r.data.session.user);view='q';render()};
+}
+
+const resHtml=r=>{const ok=r.my_choice!=null&&r.my_choice==r.correct_index;
+ return `<div class="hist"><b>${esc(r.title)}</b><br>${r.my_choice==null?'<span class="no">ماجاوبتش</span>':`إجابتك: ${esc(r.options[r.my_choice])} — <span class="${ok?'ok':'no'}">${ok?'صح':'غلط'}</span>`}<br>الإجابة الصحيحة: ${esc(r.options[r.correct_index])}${r.explanation?`<br><small>الشرح: ${esc(r.explanation)}</small>`:''}<br>النقاط: <b>${r.earned}</b></div>`};
+async function qView(){
+ const my=rid,now=new Date();
+ const {data:qs,error}=await sb.from('questions').select('*').lte('opens_at',now.toISOString()).order('opens_at',{ascending:false}).limit(5);
+ if(error)throw error;
+ if(my!==rid)return;
+ const q=(qs||[]).find(x=>new Date(x.closes_at)>nowS());
+ const v=$('#view');
+ if(!q){
+  if(me&&(!lastRes||Date.now()-lastRes.t>300000)){let h2='';try{const {data:h}=await sb.rpc('my_history');if(h&&h[0])h2='<h3 style="margin:16px 0 4px">آخر سؤال انتهى</h3>'+resHtml(h[0])}catch(e){}lastRes={t:Date.now(),html:h2};if(my!==rid)return}
+  let no=null;
+  if(me){try{const {data:nx}=await sb.rpc('next_open');if(nx)no=new Date(nx)}catch(e){}if(my!==rid)return}
+  v.innerHTML=`<div class="panel"><h2>سؤال اليوم</h2>${no?'<div class="empty">السؤال الجاي بعد<br><span class="cd" id="nx"></span></div>':'<div class="empty">مفيش سؤال مفتوح دلوقتي. السؤال الجاي بيظهر هنا وقت المغرب بإذن الله، والصفحة بتتحدّث لوحدها.</div>'}${me&&lastRes?lastRes.html:''}</div>`;
+  if(no){let n=0;const tk=()=>{const ms=no-nowS(),s=Math.max(0,Math.ceil(ms/1000)),el=$('#nx');
+    if(el){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);el.textContent=[h,m,s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+    if(ms<=0){clear();setTimeout(()=>{if(view=='q')render()},150+Math.random()*600)}
+    else if(++n%120==0){clear();render()}};
+   clear();tm=setInterval(tk,1000);tk()}
+  else tm=setTimeout(()=>{if(view=='q')render()},30000+Math.random()*15000);
+  return;
+ }
+ let mine=null;
+ if(me){const {data}=await sb.from('answers').select('choice').eq('question_id',q.id).maybeSingle();mine=data}
+ if(my!==rid)return;
+ const opts=q.options.map((o,i)=>{
+  const chosen=mine&&mine.choice==i;
+  return `<label class="opt${chosen?' sel':''}"><input type="radio" name="c" value="${i}" ${mine?'disabled':''} ${chosen?'checked':''}>${esc(o)}</label>`}).join('');
+ v.innerHTML=`<div class="panel dark"><h2>سؤال اليوم</h2><p>الوقت المتبقي: <span class="cd" id="cd"></span></p>
+ <h3 style="margin:8px 0">${esc(q.title)}</h3>
+ <form id="qf">${opts}<div class="err" id="err" role="alert"></div>
+ ${mine?'<div class="okmsg">تم تسجيل إجابتك. النتيجة بتظهر بعد انتهاء الوقت.</div>'
+  :me?(S.contest_open===false?'<div class="err">المسابقة متوقفة مؤقتًا، تابعنا عشان نعلن الاستئناف.</div>':'<button class="btn" style="width:100%">أرسل الإجابة</button>')
+  :'<div class="err">سجّل دخولك عشان تجاوب.</div><button type="button" class="btn" id="gl">دخول / حساب جديد</button>'}</form></div>`;
+ const end=new Date(q.closes_at);
+ const tick=()=>{const ms=end-nowS(),s=Math.max(0,Math.ceil(ms/1000)),cd=$('#cd');
+  if(cd){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);cd.textContent=[h,m,s%60].map(n=>String(n).padStart(2,'0')).join(':');cd.classList.toggle('hot',s>0&&s<60)}
+  if(ms<=0){clear();lastRes=null;setTimeout(render,150+Math.random()*600)}};
+ clear();tm=setInterval(tick,1000);tick();
+ document.querySelectorAll('.opt input').forEach(i=>i.onchange=()=>document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.querySelector('input').checked)));
+ if($('#gl'))$('#gl').onclick=()=>{view='login';render()};
+ $('#qf').onsubmit=async e=>{e.preventDefault();if(mine||!me||S.contest_open===false)return;
+  const c=new FormData(e.target).get('c');if(c===null){$('#err').textContent='اختار إجابة الأول.';return}
+  e.target.querySelector('.btn').disabled=true;
+  let error=null;
+  for(let i=0;i<4;i++){
+   const rr=await sb.rpc('submit_answer',{q_id:q.id,p_choice:+c});error=rr.error;
+   if(!error)break;
+   if(i>0&&/already_answered/.test(error.message)){error=null;break}
+   if(error.code||!/fetch|network|timeout|load failed/i.test(error.message))break;
+   $('#err').textContent='النت ضعيف، بنحاول تاني…';await new Promise(z=>setTimeout(z,800*(i+1)));
+  }
+  if(error){$('#err').textContent=errMsg(error);if(/already|closed/.test(error.message))setTimeout(render,1200);else e.target.querySelector('.btn').disabled=false;return}
+  render()};
+}
+
+async function lbView(){
+ if(!me&&S.leaderboard_public===false){$('#view').innerHTML='<div class="panel"><h2>المتصدرين</h2><div class="empty">سجّل دخولك عشان تشوف لوحة المتصدرين.</div></div>';return}
+ const {data,error}=await sb.rpc('leaderboard');if(error)throw error;
+ const medal=['🥇','🥈','🥉'];
+ $('#view').innerHTML=`<div class="panel"><h2>المتصدرين</h2>${data&&data.length?`<div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th></tr></thead><tbody>${data.map(r=>`<tr class="r${r.rnk<=3?r.rnk:''}"><td>${medal[r.rnk-1]||r.rnk}</td><td>${esc(r.name)}</td><td>${r.points}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لسه مفيش نقاط. هتظهر بعد انتهاء أول سؤال.</div>'}</div>`;
+}
+
+async function hView(){
+ const {data,error}=await sb.rpc('my_history');if(error)throw error;
+ const tot=(data||[]).reduce((s,r)=>s+(r.earned||0),0);
+ $('#view').innerHTML=`<div class="panel"><h2>سجلّي</h2><p>مجموع نقاطك: <b class="cd">${tot}</b></p>${(data&&data.length)?data.map(resHtml).join(''):'<div class="empty">لسه مفيش أسئلة انتهت.</div>'}</div>
+ <div class="panel"><h2>تغيير كلمة المرور</h2><form id="pf"><label for="np">كلمة السر الجديدة (6 حروف على الأقل)</label><input id="np" type="password" minlength="6" required autocomplete="new-password"><div class="err" id="perr" role="alert"></div><button class="btn">حفظ</button></form></div>`;
+ $('#pf').onsubmit=async e=>{e.preventDefault();$('#perr').textContent='';
+  const {error}=await sb.auth.updateUser({password:$('#np').value});
+  if(error){$('#perr').textContent=/same|different/i.test(error.message)?'اكتب كلمة سر مختلفة عن الحالية.':'تعذّر التغيير، جرّب تاني.';return}
+  $('#np').value='';toast('اتغيّرت كلمة السر')};
+}
+async function aQ(){
+ const [{data:qs},{data:sec}]=await Promise.all([sb.from('questions').select('*').order('opens_at',{ascending:false}).limit(60),sb.from('question_secrets').select('*')]);
+ const cm={};(sec||[]).forEach(s=>cm[s.question_id]=s.correct_index);
+ $('#view').innerHTML=`<div class="panel"><h2>إضافة سؤال</h2><form id="nf">
+ <label for="t">نص السؤال</label><input id="t" required>
+ <label for="o">الاختيارات (كل اختيار في سطر)</label><textarea id="o" rows="4" required></textarea>
+ <div class="row2"><div><label for="c">رقم الإجابة الصحيحة</label><input id="c" type="number" min="1" required></div>
+ <div><label for="w">عدد الفايزين (فاضي = كل اللي جاوب صح)</label><input id="w" type="number" min="1" value="${S.default_winners??''}"></div></div>
+ <label for="ex">شرح الإجابة (اختياري، بيظهر بعد قفل السؤال)</label><textarea id="ex" rows="2" maxlength="300"></textarea>
+ <div class="row2"><div><label for="op">يفتح</label><input id="op" type="datetime-local" required></div>
+ <div><label for="cl">يقفل</label><input id="cl" type="datetime-local" required></div></div>
+ <label for="p">النقاط لكل فايز</label><input id="p" type="number" min="1" value="${S.default_points??1}" required>
+ <div class="err" id="err" role="alert"></div><button class="btn">حفظ السؤال</button></form></div>
+ <div class="panel"><h2>الأسئلة</h2>${(qs&&qs.length)?qs.map(q=>`<div class="hist"><b>${esc(q.title)}</b><br><small>${fmt(q.opens_at)} ← ${fmt(q.closes_at)} — فايزين: ${q.winners_count??'الكل'} — نقاط: ${q.points}</small><br>الصح: ${esc(q.options[cm[q.id]])} <button class="btn ghost" data-an="${q.id}" style="color:var(--g)">المجاوبين</button> <button class="btn del" data-d="${q.id}">حذف</button><div id="an_${q.id}"></div></div>`).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'}</div>`;
+ $('#nf').onsubmit=async e=>{e.preventDefault();const er=$('#err');er.textContent='';
+  const opts=$('#o').value.split('\n').map(s=>s.trim()).filter(Boolean),ci=+$('#c').value-1;
+  const o=new Date($('#op').value),c=new Date($('#cl').value);
+  if(opts.length<2){er.textContent='اكتب اختيارين على الأقل.';return}
+  if(!(ci>=0&&ci<opts.length)){er.textContent='رقم الإجابة الصحيحة خارج الاختيارات.';return}
+  if(c<=o){er.textContent='وقت القفل لازم يكون بعد وقت الفتح.';return}
+  e.target.querySelector('.btn').disabled=true;
+  const {data,error}=await sb.from('questions').insert({title:$('#t').value.trim(),options:opts,opens_at:o.toISOString(),closes_at:c.toISOString(),winners_count:$('#w').value===''?null:+$('#w').value,points:+$('#p').value||1}).select('id').single();
+  if(error){er.textContent='تعذّر الحفظ: '+error.message;e.target.querySelector('.btn').disabled=false;return}
+  const r=await sb.from('question_secrets').insert({question_id:data.id,correct_index:ci,explanation:$('#ex').value.trim()||null});
+  if(r.error){await sb.from('questions').delete().eq('id',data.id);er.textContent='تعذّر حفظ الإجابة الصحيحة: '+r.error.message;e.target.querySelector('.btn').disabled=false;return}
+  render()};
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد الحذف';return}
+  await sb.from('questions').delete().eq('id',b.dataset.d);render()});
+ document.querySelectorAll('[data-an]').forEach(b=>b.onclick=async()=>{
+  const box=$('#an_'+b.dataset.an);
+  if(box.innerHTML){box.innerHTML='';return}
+  box.innerHTML='<div class="empty">جاري التحميل…</div>';
+  const {data,error}=await sb.rpc('question_answers',{p_qid:+b.dataset.an});
+  if(error){box.innerHTML='<div class="err">تعذّر التحميل: '+esc(error.message)+'</div>';return}
+  box.innerHTML=data.length?`<div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>الإجابة</th><th>الوقت بالضبط</th><th>ترتيب الصح</th><th>نقاط</th></tr></thead><tbody>${data.map(r=>`<tr><td>${r.pos}</td><td>${esc(r.name)}<small dir="ltr" style="display:block">${esc(r.email)}</small></td><td><span class="${r.is_correct?'ok':'no'}">${r.is_correct?'صح':'غلط'}</span></td><td dir="ltr" style="font-variant-numeric:tabular-nums;white-space:nowrap">${fmtP(r.answered_at)}</td><td>${r.win_rank??'—'}</td><td>${r.earned}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">محدش جاوب لسه.</div>'});
+}
+let asub='q';
+async function aView(){
+ const nav=`<div class="seg" role="group">${[['q','الأسئلة'],['n','الإشعارات'],['s','الإحصائيات'],['u','المشتركين'],['p','الصوتيات'],['t','الإعدادات']].map(x=>`<button data-a="${x[0]}" aria-pressed="${asub==x[0]}">${x[1]}</button>`).join('')}</div>`;
+ if(asub=='q')await aQ();else if(asub=='n')await aN();else if(asub=='u')await aU();else if(asub=='p')await aA();else if(asub=='t')await aT();else await aS();
+ $('#view').insertAdjacentHTML('afterbegin',nav);
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{asub=b.dataset.a;render()});
+}
+const cnt=async t=>{const {count}=await sb.from(t).select('id',{count:'exact',head:true});return count??0};
+async function aS(){
+ const [u,p,a,q]=await Promise.all([cnt('profiles'),cnt('push_subs'),cnt('answers'),cnt('questions')]);
+ $('#view').innerHTML=`<div class="panel"><h2>الإحصائيات</h2><div class="stat"><div><b>${u}</b>مشترك مسجّل</div><div><b>${p}</b>مفعّل الإشعارات</div><div><b>${a}</b>إجابة</div><div><b>${q}</b>سؤال</div></div></div>
+ <div class="panel" id="qsp"><h2>إحصائيات الأسئلة</h2><div class="empty">جاري التحميل…</div></div>
+ <div class="panel"><h2>مسح النتائج</h2><p>بيمسح كل الإجابات والنقاط، فلوحة المتصدرين وسجلّ كل مشترك بيرجعوا فاضيين. الأسئلة والحسابات مش بتتمسح. (لو عايز تحتفظ بالترتيب استخدم "الموسم" في الإعدادات.)</p><div class="err" id="err" role="alert"></div><button class="btn del" id="rs" style="border:1px solid var(--bad);padding:8px 18px">مسح كل النتائج</button></div>`;
+ $('#rs').onclick=async e=>{const b=e.target;
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد: هيتمسح كل شيء ومفيش رجوع';return}
+  b.disabled=true;
+  const {data,error}=await sb.from('answers').delete().gt('id',0).select('id');
+  if(error||(a>0&&!(data&&data.length))){$('#err').textContent='تعذّر المسح: '+(error?error.message:'الصلاحية ناقصة، شغّل كود SQL الخاص بالمسح.');b.disabled=false;delete b.dataset.c;b.textContent='مسح كل النتائج';return}
+  render()};
+ const {data:xs,error:xe}=await sb.rpc('question_stats');
+ $('#qsp').innerHTML='<h2>إحصائيات الأسئلة</h2>'+(xe?'<div class="err">تعذّر التحميل: '+esc(xe.message)+'</div>':(xs&&xs.length?xs.map(x=>`<div class="hist"><b>${esc(x.title)}</b> <small>— ${x.total} إجابة</small>${x.options.map((o,i)=>{const n=(x.counts&&x.counts[i])||0,pc=x.total?Math.round(n*100/x.total):0,c=x.correct_index===i;return `<div>${esc(o)}${c?' ✓':''} <small>${n} (${pc}%)</small><div class="bar${c?' c':''}"><i style="width:${pc}%"></i></div></div>`}).join('')}</div>`).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'));
+}
+const tg=(id,l,d,on)=>`<label class="sw-row" for="${id}"><span><b>${l}</b><small>${d}</small></span><span class="sw"><input type="checkbox" id="${id}" ${on?'checked':''}><i></i></span></label>`;
+async function aU(){
+ $('#view').innerHTML=`<div class="panel"><h2>المشتركين</h2><form id="uf"><label for="us">بحث بالاسم أو الإيميل</label><div style="display:flex;gap:8px"><input id="us"><button class="btn">بحث</button></div></form><div class="err" id="err" role="alert"></div><div id="pwbox"></div><div id="ul"><div class="empty">جاري التحميل…</div></div></div>`;
+ const load=async()=>{
+  const {data,error}=await sb.rpc('list_users',{p_search:$('#us').value});
+  if(error){$('#ul').innerHTML='<div class="err">تعذّر التحميل: '+esc(error.message)+'</div>';return}
+  $('#ul').innerHTML=data.length?data.map(u=>`<div class="urow"><span><b>${esc(u.name)}</b>${u.banned?'<span class="tag">موقوف</span>':''}<small dir="ltr">${esc(u.email)}</small></span><span><button class="btn ghost" data-rn="${u.id}" data-n="${esc(u.name)}" style="color:var(--g)">تعديل الاسم</button> <button class="btn ghost" data-pw="${esc(u.email)}" style="color:var(--g)">كلمة سر جديدة</button> <button class="btn del" data-bn="${u.id}" data-b="${u.banned}">${u.banned?'إلغاء الحظر':'حظر'}</button></span></div>`).join(''):'<div class="empty">مفيش نتائج.</div>';
+  document.querySelectorAll('[data-rn]').forEach(b=>b.onclick=async()=>{
+   const n=prompt('الاسم الجديد',b.dataset.n);if(!n||!n.trim())return;
+   const {error}=await sb.rpc('admin_update_user',{p_id:b.dataset.rn,p_name:n.trim(),p_banned:null});
+   if(error)$('#err').textContent=errMsg(error);else load()});
+  document.querySelectorAll('[data-bn]').forEach(b=>b.onclick=async()=>{
+   if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد';return}
+   const {error}=await sb.rpc('admin_update_user',{p_id:b.dataset.bn,p_name:null,p_banned:b.dataset.b!='true'});
+   if(error)$('#err').textContent=errMsg(error);else load()});
+ };
+ $('#uf').onsubmit=e=>{e.preventDefault();load()};
+ $('#ul').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-pw]');if(!b)return;
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد';return}
+  b.disabled=true;
+  const {data,error}=await sb.functions.invoke(PUSH_FN,{body:{mode:'reset_password',email:b.dataset.pw}});
+  let why='';
+  if(error){try{const j=await error.context.json();why=j.error||''}catch(_){}why=why||error.message}else if(data&&data.error)why=data.error;
+  b.disabled=false;delete b.dataset.c;b.textContent='كلمة سر جديدة';
+  if(why){$('#err').textContent='تعذّر: '+why;return}
+  $('#err').textContent='';
+  $('#pwbox').innerHTML=`<div class="okmsg">كلمة السر الجديدة لـ <span dir="ltr">${esc(b.dataset.pw)}</span>:<br><span class="mono">${esc(data.password)}</span> <button class="btn ghost" id="pwc" type="button">نسخ</button><br><small>ابعتها له على واتساب، وقوله يغيّرها من "سجلّي" بعد الدخول.</small></div>`;
+  $('#pwc').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(data.password).then(()=>toast('اتنسخت'))}});
+ load();
+}
+async function aT(){
+ const a=S.announcement||{};
+ $('#view').innerHTML=`<form id="sf">
+ <div class="panel"><h2>إعلان الموقع</h2><p class="hint">شريط بيظهر أعلى الموقع لكل الزوار.</p>
+ ${tg('s_ann','إظهار الإعلان','يظهر فوق كل الصفحات',a.on)}
+ <label for="s_at">نص الإعلان</label><input id="s_at" maxlength="140" value="${esc(a.text||'')}"></div>
+ <div class="panel"><h2>الإشعارات التلقائية</h2>
+ ${tg('s_ap','إرسال تلقائي لما السؤال يفتح','بيوصل لكل المشتركين في لحظة الفتح',S.auto_push!==false)}
+ ${tg('s_ar','النتيجة الشخصية بعد قفل السؤال','كل مشترك جاوب بيوصله إشعار بنقاطه وترتيبه',S.auto_results!==false)}
+ <label for="s_apt">عنوان الإشعار</label><input id="s_apt" maxlength="60" value="${esc(S.auto_push_title||'')}">
+ <label for="s_apb">نص الإشعار</label><input id="s_apb" maxlength="160" value="${esc(S.auto_push_body||'')}"></div>
+ <div class="panel"><h2>الدعم</h2><p class="hint">رقم واتساب بيظهر في "نسيت كلمة السر" عشان المشترك يكلّمك. اكتبه بكود الدولة من غير + (مثال: 201012345678).</p><label for="s_wa">رقم واتساب الدعم</label><input id="s_wa" dir="ltr" inputmode="numeric" value="${esc(S.support_whatsapp||'')}"></div>
+ <div class="panel"><h2>التحكم في المسابقة</h2>
+ ${tg('s_co','استقبال الإجابات','لو اتقفل، المشتركين مش هيقدروا يرسلوا إجابات',S.contest_open!==false)}
+ ${tg('s_ro','التسجيل الجديد','لو اتقفل، محدش جديد يقدر يعمل حساب',S.registration_open!==false)}</div>
+ <div class="panel"><h2>المتصدرين</h2>
+ ${tg('s_lp','عرض المتصدرين للزوار','لو اتقفل، بيظهر بعد تسجيل الدخول بس',S.leaderboard_public!==false)}
+ <label for="s_ll">عدد الأسماء الظاهرة</label><select id="s_ll">${[10,25,50,100].map(n=>`<option ${n==S.leaderboard_limit?'selected':''}>${n}</option>`).join('')}</select>
+ <button type="button" class="btn ghost" id="ex" style="margin-top:12px;color:var(--g)">تصدير المتصدرين (CSV)</button></div>
+ <div class="panel"><h2>القيم الافتراضية للأسئلة</h2><div class="row2"><div><label for="s_dp">النقاط</label><input id="s_dp" type="number" min="1" value="${S.default_points??1}"></div><div><label for="s_dw">عدد الفايزين (فاضي = الكل)</label><input id="s_dw" type="number" min="1" value="${S.default_winners??''}"></div></div></div>
+ <div class="err" id="err" role="alert"></div><button class="btn" id="sv" style="width:100%">حفظ الإعدادات</button></form><div id="more"></div>`;
+ $('#sf').onsubmit=async e=>{e.preventDefault();const er=$('#err');er.textContent='';$('#sv').disabled=true;
+  const w=$('#s_dw').value;
+  const rows=[['announcement',{on:$('#s_ann').checked,text:$('#s_at').value.trim()}],['auto_push',$('#s_ap').checked],['auto_results',$('#s_ar').checked],['auto_push_title',$('#s_apt').value.trim()||'سؤال اليوم نزل 🌙'],['auto_push_body',$('#s_apb').value.trim()||'ادخل جاوب دلوقتي وخد النقاط.'],['support_whatsapp',$('#s_wa').value.trim()],['contest_open',$('#s_co').checked],['registration_open',$('#s_ro').checked],['leaderboard_public',$('#s_lp').checked],['leaderboard_limit',+$('#s_ll').value],['default_points',+$('#s_dp').value||1],['default_winners',w===''?null:+w]].map(([key,value])=>({key,value}));
+  const {error}=await sb.from('settings').upsert(rows,{onConflict:'key'});
+  if(error){er.textContent='تعذّر الحفظ: '+error.message;$('#sv').disabled=false;return}
+  await loadSettings();await render();
+  $('#view').insertAdjacentHTML('afterbegin','<div class="okmsg">تم حفظ الإعدادات.</div>')};
+ $('#ex').onclick=async()=>{const {data,error}=await sb.rpc('leaderboard');if(error||!data)return;
+  const csv='\ufeffالترتيب,الاسم,النقاط\n'+data.map(r=>`${r.rnk},"${String(r.name).replace(/"/g,'""')}",${r.points}`).join('\n');
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));l.download='leaderboard.csv';l.click()};
+ const [{data:ad},{data:ss}]=await Promise.all([sb.rpc('list_admins'),sb.from('seasons').select('*').order('id',{ascending:false})]);
+ const mine=(ad||[]).find(x=>me&&x.email&&x.email.toLowerCase()==(me.email||'').toLowerCase()),owner=!!(mine&&mine.is_owner);
+ $('#more').innerHTML=`<div class="panel"><h2>المشرفين</h2>${(ad||[]).map(x=>`<div class="urow"><span><span dir="ltr">${esc(x.email)}</span>${x.is_owner?' <span class="tag" style="background:var(--gold);color:#2a1a00">المالك</span>':''}</span>${owner&&!x.is_owner?`<button class="btn del" data-ra="${esc(x.email)}">إزالة</button>`:''}</div>`).join('')}
+ ${owner?`<form id="af2" style="margin-top:12px"><label for="ae">إيميل مشرف جديد (لازم يكون عنده حساب في الموقع)</label><input id="ae" type="email" required><div class="err" id="aerr" role="alert"></div><button class="btn">إضافة مشرف</button></form>`:'<p class="hint">إضافة وإزالة المشرفين للمالك بس.</p><div class="err" id="aerr" role="alert"></div>'}</div>
+ <div class="panel"><h2>الموسم</h2><p class="hint">بيحفظ ترتيب المتصدرين الحالي في الأرشيف، وبعدين بيصفّر النقاط (بيمسح كل الإجابات).</p>
+ <label for="sn">اسم الموسم</label><input id="sn" placeholder="رمضان ١٤٤٨" maxlength="60">
+ ${tg('sq','مسح الأسئلة كمان','لو عايز تبدأ بأسئلة جديدة خالص',false)}
+ <div class="err" id="serr" role="alert"></div><button class="btn del" id="sa" style="border:1px solid var(--bad);padding:8px 18px;margin-top:8px">أرشفة وبدء موسم جديد</button>
+ <h3 style="margin:18px 0 4px">الأرشيف</h3>${(ss&&ss.length)?ss.map(x=>`<div class="urow"><span><b>${esc(x.name)}</b><small>${new Date(x.created_at).toLocaleDateString('ar-EG')}</small></span><span><button class="btn ghost" data-sv="${x.id}" style="color:var(--g)">عرض</button> <button class="btn ghost" data-se="${x.id}" data-sn="${esc(x.name)}" style="color:var(--g)">CSV</button></span></div><div id="sv_${x.id}"></div>`).join(''):'<div class="empty">لسه مفيش مواسم محفوظة.</div>'}</div>`;
+ if($('#af2'))$('#af2').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';
+  const {error}=await sb.rpc('add_admin',{p_email:$('#ae').value});
+  if(error)$('#aerr').textContent=errMsg(error);else render()};
+ document.querySelectorAll('[data-ra]').forEach(b=>b.onclick=async()=>{
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد الإزالة';return}
+  const {error}=await sb.rpc('remove_admin',{p_email:b.dataset.ra});
+  if(error)$('#aerr').textContent=errMsg(error);else render()});
+ $('#sa').onclick=async e=>{const b=e.target;
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد: هيتصفّر كل شيء';return}
+  b.disabled=true;
+  const {error}=await sb.rpc('archive_season',{p_name:$('#sn').value,p_clear_questions:$('#sq').checked});
+  if(error){$('#serr').textContent='تعذّر التنفيذ: '+error.message;b.disabled=false;delete b.dataset.c;b.textContent='أرشفة وبدء موسم جديد';return}
+  render()};
+ document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=async()=>{
+  const {data}=await sb.from('season_results').select('rank,name,points').eq('season_id',b.dataset.sv).order('rank').limit(20);
+  $('#sv_'+b.dataset.sv).innerHTML=data&&data.length?`<div class="tw"><table><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th></tr></thead><tbody>${data.map(r=>`<tr><td>${r.rank}</td><td>${esc(r.name)}</td><td>${r.points}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">مفيش نتائج.</div>'});
+ document.querySelectorAll('[data-se]').forEach(b=>b.onclick=async()=>{
+  const {data}=await sb.from('season_results').select('rank,name,points').eq('season_id',b.dataset.se).order('rank');
+  const csv='\ufeffالترتيب,الاسم,النقاط\n'+(data||[]).map(r=>`${r.rank},"${String(r.name).replace(/"/g,'""')}",${r.points}`).join('\n');
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));l.download=(b.dataset.sn||'season')+'.csv';l.click()});
+}
+async function aN(){
+ const [n,{data:hist}]=await Promise.all([cnt('push_subs'),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(8)]);
+ const T=[['سؤال اليوم نزل 🌙','ادخل جاوب دلوقتي وخد النقاط.'],['فاضل وقت قصير','الإجابة هتتقفل قريب، لحّق نفسك!'],['نتيجة المسابقة','اتحدّثت لوحة المتصدرين، شوف ترتيبك.']];
+ $('#view').innerHTML=`<div class="panel"><h2>إرسال إشعار</h2><p class="hint">بيوصل لـ <b>${n}</b> جهاز مفعّل الإشعارات، وبيتحفظ كمان في صندوق إشعارات كل مشترك عشان محدش يفوّته.</p>
+ <div class="chips">${T.map((t,i)=>`<button type="button" class="btn ghost" data-t="${i}">${t[0]}</button>`).join('')}</div>
+ <form id="nf"><label for="nt">العنوان</label><input id="nt" required maxlength="60"><label for="nb">النص</label><textarea id="nb" rows="3" required maxlength="160"></textarea>
+ <label for="nm">إلى (إيميل مشترك واحد، وسيبه فاضي عشان يوصل للكل)</label><input id="nm" type="email" dir="ltr" placeholder="name@example.com">
+ <div class="err" id="err" role="alert"></div><button class="btn" id="sb">إرسال</button></form></div>
+ <div class="panel"><h2>آخر المرسل</h2>${hist&&hist.length?hist.map(h=>`<div class="hist"><b>${esc(h.title)}</b>${h.user_id?'<span class="tag" style="background:var(--dark)">فردي</span>':''}<br>${esc(h.body||'')}<br><small>${fmt(h.created_at)}</small></div>`).join(''):'<div class="empty">لسه ماتبعتش حاجة.</div>'}</div>`;
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('#nt').value=T[b.dataset.t][0];$('#nb').value=T[b.dataset.t][1]});
+ $('#nf').onsubmit=async e=>{e.preventDefault();const f=e.target,er=$('#err');er.textContent='';
+  const em=$('#nm').value.trim();
+  if(!f.dataset.c){f.dataset.c=1;$('#sb').textContent='تأكيد الإرسال '+(em?'لـ '+em:'لـ '+n+' جهاز');return}
+  $('#sb').disabled=true;$('#sb').textContent='جاري الإرسال…';
+  const reset=()=>{$('#sb').disabled=false;$('#sb').textContent='إرسال';delete f.dataset.c};
+  const {data,error}=await sb.functions.invoke(PUSH_FN,{body:{title:$('#nt').value.trim(),body:$('#nb').value.trim(),email:em}});
+  let why='';
+  if(error){try{const j=await error.context.json();why=j.error||j.message||''}catch(_){}why=why||error.message||'خطأ غير معروف'}
+  else if(!data)why='مفيش رد من الدالة';else if(data.error)why=data.error;
+  else if(data.total>0&&data.sent==0)why='الإرسال فشل لكل الأجهزة: '+(data.lastErr||'سبب غير معروف');
+  if(why){er.textContent='تعذّر الإرسال: '+why;reset();return}
+  const msg=data.total==0?'اتحفظ في صندوق الإشعارات، بس مفيش جهاز مفعّل الإشعارات لسه.':`تم الإرسال لـ ${data.sent} من ${data.total} جهاز${data.removed?' (اتشال '+data.removed+' اشتراك منتهي)':''}، واتحفظ في الصندوق.`;
+  await render();$('#view').insertAdjacentHTML('afterbegin','<div class="okmsg">'+msg+'</div>')};
+}
+
+const PUSH_FN='quick-service';
+const VAPID='BL1xGSCW3_Rb9j4qFXvPbN8Eoav7GJDEdHB4GX_A31jQGSuC2lBIvLGXwwserHmZ8VJhFQNrLPFcObbKc-K4Sc8';
+const u8=x=>{const r=atob((x+'='.repeat((4-x.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+let hideN=false;
+const swReady=()=>Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),6000))]);
+async function pushState(){
+ if(ios&&!standalone)return 'ios';
+ if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window))return 'none';
+ if(Notification.permission=='denied')return 'denied';
+ try{const r=await swReady();if(!r)return 'none';return(Notification.permission=='granted'&&await r.pushManager.getSubscription())?'on':'off'}catch(e){return 'none'}
+}
+async function saveSub(sub){
+ const r=await swReady();sub=sub||await r.pushManager.getSubscription();if(!sub||!me)return false;
+ const j=sub.toJSON();
+ const {error}=await sb.from('push_subs').upsert({user_id:me.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint',ignoreDuplicates:true});
+ return !error;
+}
+let pst=null;
+function fixSt(st){if(st==='none'&&pst&&pst!=='none')return pst;pst=st;return st}
+async function enablePush(){
+ try{
+  if(await Notification.requestPermission()!='granted')return {ok:false,msg:'ماوافقتش على الإشعارات، تقدر تفعّلها من إعدادات المتصفح.'};
+  const r=await swReady();if(!r)return {ok:false,msg:'الخدمة لسه بتجهّز، جرّب بعد ثواني.'};
+  const sub=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+  if(await saveSub(sub)){pst='on';return {ok:true}}
+  return {ok:false,msg:'تعذّر حفظ الاشتراك، جرّب تاني.'};
+ }catch(err){return {ok:false,msg:'تعذّر تفعيل الإشعارات على الجهاز ده.'}}
+}
+async function refreshPush(){
+ const btn=$('#pushbtn');if(!btn)return;
+ if(!me){btn.hidden=true;return}
+ const st=fixSt(await pushState());
+ btn.dataset.st=st;btn.hidden=!(st=='off'||st=='ios'||st=='denied');
+}
+async function addNotif(){
+ if(!me||(view!='q'&&view!='n'))return;
+ const my=rid,st=fixSt(await pushState());
+ if(my!==rid)return;
+ if(st=='on'){if(!subSaved){subSaved=true;saveSub()}return}
+ if(st=='none'||(view!='q'&&view!='n'))return;
+ const msg=st=='ios'?'على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح الموقع من الأيقونة، وبعدها فعّل الإشعارات.':st=='denied'?'الإشعارات مقفولة من إعدادات المتصفح. اضغط علامة القفل جنب الرابط واسمح بالإشعارات.':'فعّل الإشعارات عشان يوصلك تنبيه على موبايلك أول ما السؤال ينزل وقت المغرب.';
+ $('#view').insertAdjacentHTML('afterbegin',`<div class="panel"><h2>التنبيهات</h2><p>${msg}</p>${st=='off'?'<button class="btn" id="en">أيوه، فعّل الإشعارات</button>':''}<div class="err" id="ne" role="alert"></div></div>`);
+ if($('#en'))$('#en').onclick=async e=>{
+  const b=e.target;b.disabled=true;
+  const r=await enablePush();
+  if(r.ok){e.target.closest('.panel').innerHTML='<div class="okmsg">تم تفعيل الإشعارات، بإذن الله هيوصلك تنبيه أول ما السؤال ينزل.</div>';refreshPush()}
+  else{$('#ne').textContent=r.msg;b.disabled=false}};
+}
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+let bellT=0;
+function setBell(n){const b=$('#bc');if(!b)return;b.textContent=n>99?'99+':n;b.hidden=!n}
+async function refreshBell(force){
+ if(!me||(!force&&Date.now()-bellT<30000))return;bellT=Date.now();
+ try{const {data}=await sb.rpc('notif_unread');if(typeof data==='number')setBell(data)}catch(e){}
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
+async function nView(){
+ const [{data:pr},{data,error}]=await Promise.all([sb.from('profiles').select('notif_seen_at').eq('id',me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40)]);
+ if(error)throw error;
+ const seen=pr&&pr.notif_seen_at?new Date(pr.notif_seen_at):new Date(0);
+ $('#view').innerHTML=`<div class="panel"><h2>الإشعارات</h2>${data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty">مفيش إشعارات لحد دلوقتي.</div>'}</div>`;
+ sb.rpc('notif_mark_seen').then(()=>{bellT=Date.now();setBell(0)});
+}
+async function loadBox(){
+ const box=$('#nbox');
+ try{
+  const [{data:pr},{data,error}]=await Promise.all([sb.from('profiles').select('notif_seen_at').eq('id',me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(8)]);
+  if(error)throw error;
+  const seen=pr&&pr.notif_seen_at?new Date(pr.notif_seen_at):new Date(0);
+  box.innerHTML=`<div class="nb-h"><b>الإشعارات</b><button class="btn del" id="nbx" aria-label="إغلاق">✕</button></div><div class="nb-l">${data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty" style="padding:18px">مفيش إشعارات لحد دلوقتي.</div>'}</div><div class="nb-f"><button class="btn ghost" id="nball">عرض كل الإشعارات</button></div>`;
+  $('#nbx').onclick=()=>{box.hidden=true};
+  $('#nball').onclick=()=>{box.hidden=true;view='n';render()};
+  sb.rpc('notif_mark_seen').then(()=>{bellT=Date.now();setBell(0)});
+ }catch(e){box.innerHTML='<div class="err" style="padding:16px">تعذّر تحميل الإشعارات.</div>'}
+}
+function openBox(){const b=$('#nbox');if(!b.hidden){b.hidden=true;return}b.hidden=false;b.innerHTML='<div class="empty" style="padding:22px">جاري التحميل…</div>';const r=$('#bell').getBoundingClientRect();b.style.left=Math.max(10,Math.min(r.left,innerWidth-b.offsetWidth-10))+'px';b.style.top=(r.bottom+10)+'px';loadBox()}
+$('#bell').onclick=e=>{e.stopPropagation();openBox()};
+$('#pushbtn').onclick=async e=>{
+ const b=e.currentTarget;
+ if(b.dataset.st!=='off'){view='q';await render();window.scrollTo({top:0,behavior:'smooth'});return}
+ b.disabled=true;const r=await enablePush();b.disabled=false;
+ if(r.ok){toast('تم تفعيل الإشعارات 🔔');refreshPush();render()}else toast(r.msg)};
+document.addEventListener('click',e=>{const b=$('#nbox');if(b&&!b.hidden&&!b.contains(e.target)&&!e.target.closest('#bell'))b.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nbox').hidden=true});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
+ if(e.data&&e.data.type==='push'){refreshBell(true);toast(e.data.title||'إشعار جديد');if(view=='q'||view=='n')render();if(!$('#nbox').hidden)loadBox()}});
+setInterval(()=>{if(me&&!document.hidden)refreshBell(true)},60000+Math.random()*15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBell()});
+const net=()=>{const b=$('#net');
+ if(!navigator.onLine){if(!b)document.body.insertAdjacentHTML('afterbegin','<div id="net" class="netb">مفيش اتصال بالإنترنت… هنكمّل أول ما يرجع.</div>')}
+ else if(b){b.remove();render()}};
+addEventListener('offline',net);addEventListener('online',net);
+
+let welcomed=false;
+const AU={welcome:null};
+const RD={list:[],i:-1,au:new Audio(),fails:0,vol:.8};
+try{const v=parseFloat(localStorage.getItem('rd_v'));if(v>=0&&v<=1)RD.vol=v}catch(_){}
+RD.au.preload='none';RD.au.volume=RD.vol;
+async function loadAudio(){
+ try{const {data}=await sb.from('audio_items').select('*').eq('active',true).order('sort').order('id');
+  AU.welcome=(data||[]).find(x=>x.kind==='welcome')||null;
+  const cur=RD.i>=0&&RD.list[RD.i]?RD.list[RD.i].id:null;
+  RD.list=(data||[]).filter(x=>x.kind==='radio');
+  RD.i=cur?RD.list.findIndex(x=>x.id===cur):-1}catch(e){}
+ $('#radio').hidden=!(RD.list.length&&S.radio_on!==false);rdUI();
+}
+function rdUI(){
+ const on=!RD.au.paused;
+ $('#rdfab').classList.toggle('on',on);$('#rdpl').textContent=on?'⏸':'▶';$('#rdpl').setAttribute('aria-label',on?'إيقاف مؤقت':'تشغيل');
+ $('#rdnow').textContent=RD.i>=0&&RD.list[RD.i]?RD.list[RD.i].title:'اختار حاجة تسمعها';
+ $('#rdl').innerHTML=RD.list.map((t,i)=>`<button class="rd-t${i==RD.i?' cur':''}" data-i="${i}">${esc(t.title)}</button>`).join('');
+ document.querySelectorAll('#rdl [data-i]').forEach(b=>b.onclick=()=>rdPlay(+b.dataset.i));
+}
+function rdMeta(t){try{if(!('mediaSession' in navigator))return;
+ navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'راديو نفحات ربانية أواب',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+ navigator.mediaSession.setActionHandler('play',()=>RD.au.play());navigator.mediaSession.setActionHandler('pause',()=>RD.au.pause());
+ navigator.mediaSession.setActionHandler('nexttrack',()=>rdPlay(RD.i+1));navigator.mediaSession.setActionHandler('previoustrack',()=>rdPlay(RD.i-1))}catch(_){}}
+function rdPlay(i){
+ if(!RD.list.length)return;
+ RD.i=(i+RD.list.length)%RD.list.length;const t=RD.list[RD.i];
+ RD.au.src=t.url;RD.au.play().then(()=>{RD.fails=0}).catch(()=>{});rdMeta(t);rdUI();
+}
+function rdToggle(){if(!RD.list.length)return;if(RD.i<0||!RD.au.src)return rdPlay(Math.max(RD.i,0));RD.au.paused?RD.au.play().catch(()=>{}):RD.au.pause()}
+RD.au.onplay=RD.au.onpause=rdUI;
+RD.au.onended=()=>rdPlay(RD.i+1);
+RD.au.onerror=()=>{if(++RD.fails<=RD.list.length)setTimeout(()=>rdPlay(RD.i+1),700);else{RD.fails=0;toast('تعذّر تشغيل الراديو دلوقتي')}};
+$('#rdfab').onclick=()=>{const c=$('#rdcard');c.hidden=!c.hidden};
+$('#rdx').onclick=()=>{$('#rdcard').hidden=true};
+$('#rdpl').onclick=rdToggle;$('#rdn').onclick=()=>rdPlay(RD.i+1);$('#rdp').onclick=()=>rdPlay(RD.i-1);
+$('#rdv').value=RD.vol;
+$('#rdv').oninput=e=>{RD.au.volume=RD.vol=+e.target.value;try{localStorage.setItem('rd_v',e.target.value)}catch(_){}};
+function welcomeBar(w,title){
+ const d=document.createElement('div');d.className='toast';
+ d.innerHTML='🔊 '+esc(title)+' <button class="btn ghost" style="margin-inline-start:10px;padding:2px 12px">إيقاف</button>';
+ document.body.appendChild(d);const end=()=>d.remove();
+ d.querySelector('button').onclick=()=>{w.pause();end()};w.onended=end;w.onpause=end;
+}
+function maybeWelcome(){
+ if(!me||welcomed||S.welcome_on===false||!AU.welcome)return;
+ const mode=S.welcome_mode||'session',today=new Date().toISOString().slice(0,10);
+ try{
+  if(mode==='session'&&sessionStorage.getItem('welcomed'))return;
+  if(mode==='day'&&localStorage.getItem('welcome_day')===today)return;
+ }catch(_){}
+ welcomed=true;
+ if(!RD.au.paused)return;
+ const w=new Audio(AU.welcome.url);w.volume=RD.vol;
+ const ok=()=>{try{sessionStorage.setItem('welcomed','1');localStorage.setItem('welcome_day',today)}catch(_){}welcomeBar(w,AU.welcome.title)};
+ w.play().then(ok).catch(()=>{
+  const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);w.play().then(ok).catch(()=>{})};
+  addEventListener('pointerdown',go);addEventListener('keydown',go)});
+}
+async function aA(){
+ const {data:items,error}=await sb.from('audio_items').select('*').order('kind').order('sort').order('id');
+ if(error){$('#view').innerHTML='<div class="panel"><div class="err">تعذّر التحميل: '+esc(error.message)+' — اتأكد إنك شغّلت 8-audio.sql</div></div>';return}
+ const list=k=>{const a=(items||[]).filter(x=>x.kind===k);return a.length?a.map(x=>`<div class="urow"><span><b>${esc(x.title)}</b>${x.active?'':' <span class="tag">مخفي</span>'}</span><span><button class="btn ghost" data-pv="${esc(x.url)}">سماع</button> <button class="btn ghost" data-mv="${x.id}" data-dir="-1">▲</button> <button class="btn ghost" data-mv="${x.id}" data-dir="1">▼</button> <button class="btn ghost" data-tg="${x.id}" data-a="${x.active}">${x.active?'إخفاء':'إظهار'}</button> <button class="btn del" data-dl="${x.id}" data-p="${esc(x.path||'')}">حذف</button></span></div>`).join(''):'<div class="empty">مفيش حاجة هنا لسه.</div>'};
+ $('#view').innerHTML=`<div class="panel"><h2>إعدادات الصوت</h2>
+ ${tg('a_wo','تشغيل مقطع الترحيب','بيشتغل لما المشترك يدخل الموقع',S.welcome_on!==false)}
+ <label for="a_wm">امتى يشتغل؟</label><select id="a_wm"><option value="session">أول ما يفتح الموقع (مرة في الجلسة)</option><option value="day">مرة في اليوم</option><option value="every">كل مرة الصفحة تتفتح</option></select>
+ ${tg('a_rd','إظهار الراديو','زرار الراديو العايم في الموقع',S.radio_on!==false)}
+ <button class="btn" id="a_sv" style="margin-top:12px">حفظ</button></div>
+ <div class="panel"><h2>إضافة صوت</h2><p class="hint">ارفع ملف صوت (MP3 أو M4A لحد 20 ميجا) أو حط رابط مباشر. مقطع الترحيب خلّيه قصير (حوالي 10 ثواني).</p>
+ <form id="aaf"><label for="a_k">النوع</label><select id="a_k"><option value="radio">راديو</option><option value="welcome">مقطع ترحيب</option></select>
+ <label for="a_t">العنوان</label><input id="a_t" required maxlength="80">
+ <label for="a_f">ملف صوت</label><input id="a_f" type="file" accept="audio/*">
+ <label for="a_u">أو رابط مباشر</label><input id="a_u" type="url" dir="ltr" placeholder="https://...">
+ <div class="err" id="aerr" role="alert"></div><button class="btn" id="a_go">رفع وإضافة</button></form></div>
+ <div class="panel"><h2>مقطع الترحيب</h2><p class="hint">أول مقطع ظاهر في القايمة هو اللي بيشتغل.</p>${list('welcome')}</div><div class="panel"><h2>الراديو</h2>${list('radio')}</div>`;
+ $('#a_wm').value=S.welcome_mode||'session';
+ $('#a_sv').onclick=async()=>{
+  const rows=[['welcome_on',$('#a_wo').checked],['welcome_mode',$('#a_wm').value],['radio_on',$('#a_rd').checked]].map(([key,value])=>({key,value}));
+  const {error}=await sb.from('settings').upsert(rows,{onConflict:'key'});
+  if(error){toast('تعذّر الحفظ');return}
+  await loadSettings();await loadAudio();toast('اتحفظت إعدادات الصوت')};
+ let pvA=null;
+ document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{if(pvA)pvA.pause();pvA=new Audio(b.dataset.pv);pvA.play().catch(()=>toast('تعذّر تشغيل الملف'))});
+ document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=async()=>{await sb.from('audio_items').update({active:b.dataset.a!=='true'}).eq('id',b.dataset.tg);await loadAudio();render()});
+ document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=async()=>{
+  const it=items.find(x=>x.id==b.dataset.mv),arr=items.filter(x=>x.kind===it.kind),i=arr.findIndex(x=>x.id==it.id),j=i+(+b.dataset.dir);
+  if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];
+  await Promise.all(arr.map((x,k)=>sb.from('audio_items').update({sort:k*10}).eq('id',x.id)));await loadAudio();render()});
+ document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{
+  if(!b.dataset.c){b.dataset.c=1;b.textContent='تأكيد الحذف';return}
+  if(b.dataset.p)await sb.storage.from('audio').remove([b.dataset.p]);
+  await sb.from('audio_items').delete().eq('id',b.dataset.dl);await loadAudio();render()});
+ $('#aaf').onsubmit=async e=>{e.preventDefault();const er=$('#aerr'),go=$('#a_go');er.textContent='';
+  const f=$('#a_f').files[0],link=$('#a_u').value.trim(),kind=$('#a_k').value;
+  if(!f&&!link){er.textContent='اختار ملف أو حط رابط.';return}
+  if(f&&!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|ogg|wav|webm)$/i.test(f.name)){er.textContent='الملف لازم يكون صوت.';return}
+  if(f&&f.size>20*1024*1024){er.textContent='الملف أكبر من 20 ميجا.';return}
+  go.disabled=true;go.textContent='جاري الرفع…';
+  const fail=m=>{er.textContent=m;go.disabled=false;go.textContent='رفع وإضافة'};
+  let url=link,path=null;
+  if(f){path=kind+'/'+Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+   const {error}=await sb.storage.from('audio').upload(path,f,{contentType:f.type||'audio/mpeg',cacheControl:'31536000'});
+   if(error)return fail('تعذّر الرفع: '+error.message);
+   url=sb.storage.from('audio').getPublicUrl(path).data.publicUrl}
+  const mx=Math.max(-10,...(items||[]).filter(x=>x.kind===kind).map(x=>x.sort));
+  const {error:ie}=await sb.from('audio_items').insert({kind,title:$('#a_t').value.trim(),url,path,sort:mx+10});
+  if(ie)return fail('تعذّر الحفظ: '+ie.message);
+  await loadAudio();render()};
+}
+
+init();
+</script>
+</body>
+</html>
