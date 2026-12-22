@@ -235,7 +235,7 @@ input,textarea,select,td,th,.mono{-webkit-user-select:text;user-select:text}
 <script>
 const sb=supabase.createClient('https://grqbybwrhxiipffmrpwn.supabase.co','sb_publishable_jSPNkpMdoBRbDUmmylCfRw_3pKtwotM');
 const $=s=>document.querySelector(s);
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'medium'});
 const fmtP=iso=>{const d=new Date(iso),m=/\.(\d+)/.exec(String(iso)),f=((m?m[1]:'')+'000000').slice(0,6);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour12:false})+'.'+f};
 const ERR={closed:'الوقت انتهى.',not_open:'السؤال لسه ماتفتحش.',already_answered:'أنت جاوبت السؤال ده قبل كده.',login_required:'سجّل دخولك الأول.',bad_choice:'اختيار غير صحيح.',paused:'المسابقة متوقفة مؤقتًا.',banned:'حسابك موقوف عن المشاركة.',not_found:'مفيش حساب بالإيميل ده، لازم يسجّل في الموقع الأول.',last_admin:'مينفعش تشيل آخر مشرف.',owner_only:'الإجراء ده للمالك بس.',owner_protected:'مينفعش تشيل أو توقف المالك.'};
@@ -244,7 +244,7 @@ let S={announcement:{on:false,text:''},contest_open:true,registration_open:true,
 let lastRes=null,subSaved=false,clockOff=0;
 const nowS=()=>Date.now()+clockOff;
 async function syncClock(){try{const t0=Date.now();const {data}=await sb.rpc('server_time');const t1=Date.now();if(data)clockOff=new Date(data).getTime()+(t1-t0)/2-t1}catch(e){}}
-let me=null,admin=false,view='q',mode='in',tm=null,rid=0,authBound=false;
+let me=null,admin=false,view='q',mode='in',tm=null,rid=0;
 const clear=()=>{clearInterval(tm);clearTimeout(tm)};
 
 async function loadSettings(){
@@ -256,10 +256,6 @@ async function init(){
  await Promise.all([loadSettings(),syncClock()]);setInterval(syncClock,600000);
  const {data}=await sb.auth.getSession();
  await setUser(data.session&&data.session.user);render();
- if(!authBound){authBound=true;sb.auth.onAuthStateChange(async(_ev,session)=>{
-  const nextUser=session&&session.user||null;
-  if((nextUser&&nextUser.id)!==(me&&me.id)){await setUser(nextUser);render()}
- })}
 }
 async function setUser(u){
  me=u||null;admin=false;lastRes=null;subSaved=false;
@@ -297,7 +293,7 @@ function authView(){
  <div class="err" id="err" role="alert"></div><button class="btn" style="width:100%">${up?'إنشاء الحساب':'دخول'}</button></form>${up?'':'<p style="margin:14px 0 0;text-align:center"><a href="#" id="fp">نسيت كلمة السر؟</a></p>'}</div>`;
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
  if($('#fp'))$('#fp').onclick=e=>{e.preventDefault();const em=($('#em').value||'').trim(),num=String(S.support_whatsapp||'').replace(/\D/g,''),msg='نسيت كلمة السر في مسابقة نفحات ربانية أواب.'+(em?' إيميلي: '+em:'');
-  if(num)window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+  if(num)window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
   else $('#err').textContent='كلّم إدارة المسابقة وقولهم إيميلك عشان يرجّعوا لك الحساب.'};
  $('#af').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('.btn');btn.disabled=true;$('#err').textContent='';
   const email=$('#em').value.trim(),password=$('#pw').value;
@@ -308,10 +304,10 @@ function authView(){
 }
 
 const resHtml=r=>{const ok=r.my_choice!=null&&r.my_choice==r.correct_index;
- return `<div class="hist"><b>${esc(r.title)}</b><br>${r.my_choice==null?'<span class="no">ماجاوبتش</span>':`إجابتك: ${esc(r.options?.[r.my_choice]??'')} — <span class="${ok?'ok':'no'}">${ok?'صح':'غلط'}</span>`}<br>الإجابة الصحيحة: ${esc(r.options?.[r.correct_index]??'')}${r.explanation?`<br><small>الشرح: ${esc(r.explanation)}</small>`:''}<br>النقاط: <b>${r.earned}</b></div>`};
+ return `<div class="hist"><b>${esc(r.title)}</b><br>${r.my_choice==null?'<span class="no">ماجاوبتش</span>':`إجابتك: ${esc(r.options[r.my_choice])} — <span class="${ok?'ok':'no'}">${ok?'صح':'غلط'}</span>`}<br>الإجابة الصحيحة: ${esc(r.options[r.correct_index])}${r.explanation?`<br><small>الشرح: ${esc(r.explanation)}</small>`:''}<br>النقاط: <b>${r.earned}</b></div>`};
 async function qView(){
- const my=rid,nowIso=new Date(nowS()).toISOString();
- const {data:qs,error}=await sb.from('questions').select('*').lte('opens_at',nowIso).order('opens_at',{ascending:false}).limit(5);
+ const my=rid,now=new Date();
+ const {data:qs,error}=await sb.from('questions').select('*').lte('opens_at',now.toISOString()).order('opens_at',{ascending:false}).limit(5);
  if(error)throw error;
  if(my!==rid)return;
  const q=(qs||[]).find(x=>new Date(x.closes_at)>nowS());
@@ -332,7 +328,7 @@ async function qView(){
  let mine=null;
  if(me){const {data}=await sb.from('answers').select('choice').eq('question_id',q.id).maybeSingle();mine=data}
  if(my!==rid)return;
- const opts=(q.options||[]).map((o,i)=>{
+ const opts=q.options.map((o,i)=>{
   const chosen=mine&&mine.choice==i;
   return `<label class="opt${chosen?' sel':''}"><input type="radio" name="c" value="${i}" ${mine?'disabled':''} ${chosen?'checked':''}>${esc(o)}</label>`}).join('');
  v.innerHTML=`<div class="panel dark"><h2>سؤال اليوم</h2><p>الوقت المتبقي: <span class="cd" id="cd"></span></p>
@@ -393,11 +389,7 @@ async function aQ(){
  <div><label for="cl">يقفل</label><input id="cl" type="datetime-local" required></div></div>
  <label for="p">النقاط لكل فايز</label><input id="p" type="number" min="1" value="${S.default_points??1}" required>
  <div class="err" id="err" role="alert"></div><button class="btn">حفظ السؤال</button></form></div>
- <div class="panel"><h2>الأسئلة</h2>${(qs&&qs.length)?qs.map(q=>{
-  const ci=cm[q.id];
-  const ansText=(ci!=null&&q.options&&q.options[ci]!=null)?esc(q.options[ci]):'—';
-  return `<div class="hist"><b>${esc(q.title)}</b><br><small>${fmt(q.opens_at)} ← ${fmt(q.closes_at)} — فايزين: ${q.winners_count??'الكل'} — نقاط: ${q.points}</small><br>الصح: ${ansText} <button class="btn ghost" data-an="${q.id}" style="color:var(--g)">المجاوبين</button> <button class="btn del" data-d="${q.id}">حذف</button><div id="an_${q.id}"></div></div>`;
- }).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'}</div>`;
+ <div class="panel"><h2>الأسئلة</h2>${(qs&&qs.length)?qs.map(q=>`<div class="hist"><b>${esc(q.title)}</b><br><small>${fmt(q.opens_at)} ← ${fmt(q.closes_at)} — فايزين: ${q.winners_count??'الكل'} — نقاط: ${q.points}</small><br>الصح: ${esc(q.options[cm[q.id]])} <button class="btn ghost" data-an="${q.id}" style="color:var(--g)">المجاوبين</button> <button class="btn del" data-d="${q.id}">حذف</button><div id="an_${q.id}"></div></div>`).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'}</div>`;
  $('#nf').onsubmit=async e=>{e.preventDefault();const er=$('#err');er.textContent='';
   const opts=$('#o').value.split('\n').map(s=>s.trim()).filter(Boolean),ci=+$('#c').value-1;
   const o=new Date($('#op').value),c=new Date($('#cl').value);
@@ -441,7 +433,7 @@ async function aS(){
   if(error||(a>0&&!(data&&data.length))){$('#err').textContent='تعذّر المسح: '+(error?error.message:'الصلاحية ناقصة، شغّل كود SQL الخاص بالمسح.');b.disabled=false;delete b.dataset.c;b.textContent='مسح كل النتائج';return}
   render()};
  const {data:xs,error:xe}=await sb.rpc('question_stats');
- $('#qsp').innerHTML='<h2>إحصائيات الأسئلة</h2>'+(xe?'<div class="err">تعذّر التحميل: '+esc(xe.message)+'</div>':(xs&&xs.length?xs.map(x=>`<div class="hist"><b>${esc(x.title)}</b> <small>— ${x.total} إجابة</small>${(x.options||[]).map((o,i)=>{const n=(x.counts&&x.counts[i])||0,pc=x.total?Math.round(n*100/x.total):0,c=x.correct_index===i;return `<div>${esc(o)}${c?' ✓':''} <small>${n} (${pc}%)</small><div class="bar${c?' c':''}"><i style="width:${pc}%"></i></div></div>`}).join('')}</div>`).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'));
+ $('#qsp').innerHTML='<h2>إحصائيات الأسئلة</h2>'+(xe?'<div class="err">تعذّر التحميل: '+esc(xe.message)+'</div>':(xs&&xs.length?xs.map(x=>`<div class="hist"><b>${esc(x.title)}</b> <small>— ${x.total} إجابة</small>${x.options.map((o,i)=>{const n=(x.counts&&x.counts[i])||0,pc=x.total?Math.round(n*100/x.total):0,c=x.correct_index===i;return `<div>${esc(o)}${c?' ✓':''} <small>${n} (${pc}%)</small><div class="bar${c?' c':''}"><i style="width:${pc}%"></i></div></div>`}).join('')}</div>`).join(''):'<div class="empty">لسه مفيش أسئلة.</div>'));
 }
 const tg=(id,l,d,on)=>`<label class="sw-row" for="${id}"><span><b>${l}</b><small>${d}</small></span><span class="sw"><input type="checkbox" id="${id}" ${on?'checked':''}><i></i></span></label>`;
 async function aU(){
@@ -564,6 +556,7 @@ const PUSH_FN='quick-service';
 const VAPID='BL1xGSCW3_Rb9j4qFXvPbN8Eoav7GJDEdHB4GX_A31jQGSuC2lBIvLGXwwserHmZ8VJhFQNrLPFcObbKc-K4Sc8';
 const u8=x=>{const r=atob((x+'='.repeat((4-x.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+let hideN=false;
 const swReady=()=>Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),6000))]);
 async function pushState(){
  if(ios&&!standalone)return 'ios';
@@ -572,8 +565,7 @@ async function pushState(){
  try{const r=await swReady();if(!r)return 'none';return(Notification.permission=='granted'&&await r.pushManager.getSubscription())?'on':'off'}catch(e){return 'none'}
 }
 async function saveSub(sub){
- const r=await swReady();if(!r||!r.pushManager)return false;
- sub=sub||await r.pushManager.getSubscription();if(!sub||!me)return false;
+ const r=await swReady();sub=sub||await r.pushManager.getSubscription();if(!sub||!me)return false;
  const j=sub.toJSON();
  const {error}=await sb.from('push_subs').upsert({user_id:me.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint',ignoreDuplicates:true});
  return !error;
@@ -583,7 +575,7 @@ function fixSt(st){if(st==='none'&&pst&&pst!=='none')return pst;pst=st;return st
 async function enablePush(){
  try{
   if(await Notification.requestPermission()!='granted')return {ok:false,msg:'ماوافقتش على الإشعارات، تقدر تفعّلها من إعدادات المتصفح.'};
-  const r=await swReady();if(!r||!r.pushManager)return {ok:false,msg:'الخدمة لسه بتجهّز، جرّب بعد ثواني.'};
+  const r=await swReady();if(!r)return {ok:false,msg:'الخدمة لسه بتجهّز، جرّب بعد ثواني.'};
   const sub=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
   if(await saveSub(sub)){pst='on';return {ok:true}}
   return {ok:false,msg:'تعذّر حفظ الاشتراك، جرّب تاني.'};
@@ -623,7 +615,7 @@ async function nView(){
  const [{data:pr},{data,error}]=await Promise.all([sb.from('profiles').select('notif_seen_at').eq('id',me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40)]);
  if(error)throw error;
  const seen=pr&&pr.notif_seen_at?new Date(pr.notif_seen_at):new Date(0);
- $('#view').innerHTML=`<div class="panel"><h2>الإشعارات</h2>${data&&data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty">مفيش إشعارات لحد دلوقتي.</div>'}</div>`;
+ $('#view').innerHTML=`<div class="panel"><h2>الإشعارات</h2>${data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty">مفيش إشعارات لحد دلوقتي.</div>'}</div>`;
  sb.rpc('notif_mark_seen').then(()=>{bellT=Date.now();setBell(0)});
 }
 async function loadBox(){
@@ -632,7 +624,7 @@ async function loadBox(){
   const [{data:pr},{data,error}]=await Promise.all([sb.from('profiles').select('notif_seen_at').eq('id',me.id).maybeSingle(),sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(8)]);
   if(error)throw error;
   const seen=pr&&pr.notif_seen_at?new Date(pr.notif_seen_at):new Date(0);
-  box.innerHTML=`<div class="nb-h"><b>الإشعارات</b><button class="btn del" id="nbx" aria-label="إغلاق">✕</button></div><div class="nb-l">${data&&data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty" style="padding:18px">مفيش إشعارات لحد دلوقتي.</div>'}</div><div class="nb-f"><button class="btn ghost" id="nball">عرض كل الإشعارات</button></div>`;
+  box.innerHTML=`<div class="nb-h"><b>الإشعارات</b><button class="btn del" id="nbx" aria-label="إغلاق">✕</button></div><div class="nb-l">${data.length?data.map(n=>`<div class="note${new Date(n.created_at)>seen?' new':''}"><b>${esc(n.title)}</b>${n.user_id?' <span class="tag" style="background:var(--dark)">ليك أنت</span>':''}<br>${esc(n.body||'')}<br><small>${fmt(n.created_at)}</small></div>`).join(''):'<div class="empty" style="padding:18px">مفيش إشعارات لحد دلوقتي.</div>'}</div><div class="nb-f"><button class="btn ghost" id="nball">عرض كل الإشعارات</button></div>`;
   $('#nbx').onclick=()=>{box.hidden=true};
   $('#nball').onclick=()=>{box.hidden=true;view='n';render()};
   sb.rpc('notif_mark_seen').then(()=>{bellT=Date.now();setBell(0)});
